@@ -1,0 +1,3134 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="slides_files/libs/clipboard/clipboard.min.js"></script>
+<script src="slides_files/libs/quarto-html/tabby.min.js"></script>
+<script src="slides_files/libs/quarto-html/popper.min.js"></script>
+<script src="slides_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="slides_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="slides_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="slides_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <meta name="author" content="Natapol Pornputtapong, PhD">
+  <meta name="dcterms.date" content="2026-12-22">
+  <title>Paws &amp; Prompts</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/theme/quarto-87b13ad68b38273d88ed3061e8cf93d7.css">
+  <link href="slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="slides_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="slides_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" data-background-color="#e4efee" class="quarto-title-block center">
+  <h1 class="title">Paws &amp; Prompts</h1>
+  <p class="subtitle">AI ขั้นสูงสำหรับสัตวแพทย์ <br> Advanced AI for Veterinary Clinicians and Researchers</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Natapol Pornputtapong, PhD
+</div>
+        <p class="quarto-title-affiliation">
+            Faculty of Pharmaceutical Sciences <br> Chulalongkorn University
+          </p>
+    </div>
+</div>
+
+  <p class="date">22 Dec 2026</p>
+</section>
+<section id="quick-poll" class="slide level2" data-background-color="#e4efee">
+<h2>Quick poll</h2>
+<iframe src="https://app.sli.do/event/snTauD2FVD4oXeCSpQfqBh" height="80%" width="100%" frameborder="0" style="min-height: 560px;" allow="clipboard-write" title="Slido">
+</iframe>
+</section>
+<section id="activity-ai-win-ai-fail-3-min" class="slide level2" data-background-color="#e4efee">
+<h2>Activity: AI win, AI fail (3 min)</h2>
+<p>Turn to your neighbour and share:</p>
+<ol type="1">
+<li>One time AI <strong>saved</strong> you time at work</li>
+<li>One time AI gave you something <strong>wrong</strong></li>
+</ol>
+<p>Two volunteers share with the room</p>
+<aside class="notes">
+<p>Collect the “fails” on the whiteboard. Come back to them in Module 4.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="todays-plan-215-min" class="slide level2">
+<h2>Today’s plan (215 min)</h2>
+<div style="font-size: 0.7em;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Block</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–15</td>
+<td>Opening</td>
+</tr>
+<tr class="even">
+<td>15–85</td>
+<td>Module 1: Beyond the chatbot</td>
+</tr>
+<tr class="odd">
+<td>85–115</td>
+<td>Module 2: AI across veterinary practice and research</td>
+</tr>
+<tr class="even">
+<td>115–130</td>
+<td>Break</td>
+</tr>
+<tr class="odd">
+<td>130–180</td>
+<td>Module 3: VetBot Lab</td>
+</tr>
+<tr class="even">
+<td>180–205</td>
+<td>Module 4: Evaluation, risk and responsible use</td>
+</tr>
+<tr class="odd">
+<td>205–215</td>
+<td>Exit quiz and next steps</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="learning-outcomes" class="slide level2">
+<h2>Learning outcomes</h2>
+<p>By the end you can:</p>
+<ol type="1">
+<li>Match model types to vet tasks</li>
+<li>Choose prompt, RAG, agent or fine-tuning</li>
+<li>Build a grounded assistant over your documents</li>
+<li>Critique a vet AI output or study</li>
+<li>Apply privacy and accountability rules</li>
+</ol>
+</section>
+<section>
+<section id="module-1-beyond-the-chatbot" class="title-slide slide level1 center">
+<h1>Module 1: Beyond the chatbot</h1>
+
+</section>
+<section id="how-an-llm-writes-a-simulation" class="slide level2">
+<h2>How an LLM writes: a simulation</h2>
+<div id="sim-next" class="llmsim">
+  <div class="sim-chat"><div class="sim-head"><span class="sim-dot"></span><span class="sim-dot"></span><span class="sim-dot"></span><span class="sim-name">VetChat</span></div><div class="sim-body"></div></div>
+  <div class="sim-panel"><div class="sim-ptitle">Next-word candidates</div><div class="sim-badge"></div><div class="sim-ctx">&nbsp;</div><div class="sim-bars"></div><button class="sim-replay" type="button">↻ Replay</button></div>
+</div>
+<div class="sim-caption">No facts are looked up: the model picks a likely next word, again and again.</div>
+<div class="sim-foot">Probabilities are illustrative, for teaching.</div>
+
+<style>
+.llmsim{display:flex;gap:28px;align-items:stretch;margin-top:10px;font-size:22px;text-align:left}
+.sim-chat{flex:1.25;border:2px solid #2e4c4a;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 4px 14px rgba(46,76,74,.15);position:relative}
+.sim-head{background:#2e4c4a;color:#fff;padding:8px 14px;display:flex;align-items:center;gap:7px}
+.sim-dot{width:11px;height:11px;border-radius:50%;background:#92c9c4;display:inline-block}
+.sim-name{margin-left:10px;font-weight:600;font-size:18px}
+.sim-body{padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-height:340px;background:#f7faf9}
+.sim-msg{padding:11px 16px;border-radius:14px;max-width:88%;line-height:1.38}
+.sim-user{align-self:flex-end;background:#5d8a69;color:#fff;border-bottom-right-radius:4px}
+.sim-bot{align-self:flex-start;background:#e4efee;color:#2e4c4a;border-bottom-left-radius:4px;min-height:1.4em}
+.sim-label{align-self:flex-start;font-size:15px;font-weight:600;color:#5d8a69;margin:4px 0 -6px 4px}
+.sim-new{background:#92c9c4;border-radius:4px;transition:background 1s}
+.sim-old{background:transparent;transition:background 1s}
+.sim-cursor{animation:simblink 1s steps(1) infinite;color:#5d8a69}
+@keyframes simblink{50%{opacity:0}}
+.sim-panel{flex:1;border:2px dashed #7db598;border-radius:14px;padding:14px 18px;background:#fff;display:flex;flex-direction:column}
+.sim-ptitle{font-weight:600;color:#2e4c4a;margin-bottom:4px}
+.sim-badge{font-size:16px;color:#fff;background:#5d8a69;border-radius:6px;padding:1px 10px;align-self:flex-start;margin-bottom:6px;visibility:hidden}
+.sim-badge.on{visibility:visible}
+.sim-badge.hot{background:#b5523b}
+.sim-ctx{font-size:17px;color:#5d8a69;min-height:1.5em;margin-bottom:8px;font-family:"Roboto Mono",monospace}
+.sim-bars{flex:1}
+.sim-row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:19px;transition:opacity .4s}
+.sim-word{width:150px;font-family:"Roboto Mono",monospace;color:#2e4c4a;white-space:pre}
+.sim-track{flex:1;height:22px;background:#e4efee;border-radius:6px;overflow:hidden}
+.sim-fill{display:block;height:100%;width:0;background:#7db598;border-radius:6px;transition:width .7s ease-out}
+.sim-p{width:48px;text-align:right;color:#2e4c4a;font-size:17px}
+.sim-row.sim-pick .sim-fill{background:#2e4c4a}
+.sim-row.sim-pick .sim-word{font-weight:700}
+.sim-row.sim-dim{opacity:.35}
+.sim-row.sim-honest .sim-word{color:#b5523b;font-weight:700}
+.sim-row.sim-honest.sim-dim{opacity:1}
+.sim-replay{align-self:flex-end;margin-top:8px;border:1px solid #5d8a69;background:#fff;color:#2e4c4a;border-radius:8px;padding:4px 12px;font-size:16px;cursor:pointer}
+.sim-caption{margin-top:16px;font-size:24px;color:#2e4c4a;font-weight:600;text-align:center}
+.sim-foot{font-size:14px;color:#7a8c8b;text-align:center}
+.sim-stamp{position:absolute;right:22px;bottom:22px;border:4px solid #b5523b;color:#b5523b;font-weight:800;font-size:22px;padding:6px 14px;border-radius:8px;transform:rotate(-8deg) scale(1.6);opacity:0;transition:all .35s ease-out;background:rgba(255,255,255,.9);text-align:center;line-height:1.2}
+.sim-stamp.on{opacity:1;transform:rotate(-8deg) scale(1)}
+.sim-stamp small{display:block;font-size:14px;font-weight:600}
+</style>
+
+<script>
+(function(){
+  const Q="What is the most common cause of acute vomiting in young dogs?";
+  const W=(...ws)=>ws.map(t=>({t}));
+  const SIMS={
+    "sim-next":[
+      {user:Q},
+      {bot:[
+        {t:"The",c:[["The",.58],["Acute",.17],["In",.12],["Most",.06]]},
+        {t:" most",c:[[" most",.81],[" leading",.09],[" main",.04],[" commonest",.03]]},
+        ...W(" common"," cause"," is"),
+        {t:" dietary",c:[[" dietary",.42],[" parvovirus",.21],[" foreign",.15],[" intestinal",.08]]},
+        {t:" indiscretion",c:[[" indiscretion",.71],[" changes",.14],[" intolerance",.09],[" allergy",.03]]},
+        {t:",",c:[[",",.55],[".",.25],[" (",.12],[" -",.04]]},
+        ...W(" such"," as"," eating"," garbage",","," spoiled"," food"," or"," toys",".")
+      ]}
+    ],
+    "sim-temp":[
+      {user:Q},
+      {label:"Temperature 0.2 (low)",badge:"Temperature 0.2",bot:[
+        ...W("The"," most"," common"," cause"," is"),
+        {t:" dietary",c:[[" dietary",.78],[" parvovirus",.12],[" foreign",.06],[" intestinal",.02]]},
+        {t:" indiscretion",c:[[" indiscretion",.90],[" changes",.06],[" intolerance",.03],[" allergy",.01]]},
+        ...W(".")
+      ]},
+      {label:"Temperature 1.2 (high), same question",badge:"Temperature 1.2",hot:true,bot:[
+        ...W("The"," most"," common"," cause"," is"),
+        {t:" parvovirus",pick:1,c:[[" dietary",.30],[" parvovirus",.24],[" foreign",.20],[" intestinal",.14]]},
+        {t:", especially",pick:2,c:[[" infection",.28],[".",.22],[", especially",.19],[" in",.15]]},
+        ...W(" in"," unvaccinated"," puppies",".")
+      ]}
+    ],
+    "sim-hall":[
+      {user:"What does the 2024 ASEAN Feline Fever Guideline recommend?"},
+      {bot:[
+        ...W("The"," 2024"," ASEAN"," Feline"," Fever"," Guideline"),
+        {t:" recommends",honest:3,c:[[" recommends",.61],[" states",.18],[" is",.11],[" I don't know",.03]]},
+        {t:" a",c:[[" a",.46],[" starting",.22],[" that",.18],[" fluid",.08]]},
+        {t:" three-step",c:[[" three-step",.38],[" stepwise",.27],[" two-step",.19],[" structured",.10]]},
+        ...W(" approach",":"," hydration",","," a"," 48-hour"," NSAID"," trial",","," and"," blood"," culture"," if"," fever"," persists",".")
+      ]},
+      {stamp:"FABRICATED<small>this guideline does not exist</small>"}
+    ]
+  };
+  const runs={};
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  function reset(root){
+    root.querySelector(".sim-body").innerHTML="";
+    root.querySelector(".sim-bars").innerHTML="";
+    root.querySelector(".sim-ctx").innerHTML="&nbsp;";
+    const b=root.querySelector(".sim-badge"); b.className="sim-badge"; b.textContent="";
+    const s=root.querySelector(".sim-stamp"); if(s) s.remove();
+  }
+  async function play(root){
+    const key=root.id, id=(runs[key]=(runs[key]||0)+1);
+    const alive=()=>runs[key]===id;
+    reset(root);
+    const body=root.querySelector(".sim-body"), bars=root.querySelector(".sim-bars"), ctx=root.querySelector(".sim-ctx"), badge=root.querySelector(".sim-badge");
+    await sleep(500);
+    for(const m of SIMS[key]){
+      if(!alive()) return;
+      if(m.user){ const d=document.createElement("div"); d.className="sim-msg sim-user"; d.textContent=m.user; body.appendChild(d); await sleep(700); continue; }
+      if(m.stamp){ const s=document.createElement("div"); s.className="sim-stamp"; s.innerHTML=m.stamp; root.querySelector(".sim-chat").appendChild(s); await sleep(50); s.classList.add("on"); continue; }
+      if(m.label){ const l=document.createElement("div"); l.className="sim-label"; l.textContent=m.label; body.appendChild(l); }
+      if(m.badge){ badge.textContent=m.badge; badge.className="sim-badge on"+(m.hot?" hot":""); } 
+      const bub=document.createElement("div"); bub.className="sim-msg sim-bot";
+      const text=document.createElement("span"); const cur=document.createElement("span"); cur.className="sim-cursor"; cur.innerHTML="&#9613;";
+      bub.appendChild(text); bub.appendChild(cur); body.appendChild(bub);
+      let sofar="";
+      for(const s of m.bot){
+        if(!alive()) return;
+        if(s.c){
+          const tail=sofar.trim().split(" ").slice(-4).join(" ");
+          ctx.textContent=(sofar.trim().split(" ").length>4?"…":"")+tail+" ___";
+          bars.innerHTML=s.c.map(([w,p],i)=>`<div class="sim-row${s.honest===i?" sim-honest":""}"><span class="sim-word">${w.trim()}</span><span class="sim-track"><span class="sim-fill" data-p="${p}"></span></span><span class="sim-p">${p.toFixed(2)}</span></div>`).join("");
+          await sleep(60);
+          bars.querySelectorAll(".sim-fill").forEach(f=>f.style.width=(f.dataset.p*100)+"%");
+          await sleep(1300); if(!alive()) return;
+          const pk=s.pick||0;
+          bars.querySelectorAll(".sim-row").forEach((row,i)=>row.classList.add(i===pk?"sim-pick":"sim-dim"));
+          await sleep(s.pick?1300:800); if(!alive()) return;
+        }
+        text.querySelectorAll(".sim-new").forEach(e=>e.className="sim-old");
+        const sp=document.createElement("span"); sp.className="sim-new"; sp.textContent=s.t; text.appendChild(sp); sofar+=s.t;
+        await sleep(s.c?500:200);
+      }
+      text.querySelectorAll(".sim-new").forEach(e=>e.className="sim-old");
+      cur.remove();
+      await sleep(600);
+    }
+    ctx.textContent="Done: one word at a time";
+  }
+  function check(ev){
+    const cur=(ev&&ev.currentSlide)||Reveal.getCurrentSlide();
+    document.querySelectorAll(".llmsim").forEach(root=>{
+      if(cur&&cur.contains(root)) play(root); else { runs[root.id]=(runs[root.id]||0)+1; reset(root); }
+    });
+  }
+  function init(){
+    if(!window.Reveal||!Reveal.on) return setTimeout(init,200);
+    Reveal.on("slidechanged",check);
+    if(Reveal.isReady&&Reveal.isReady()) check(); else Reveal.on("ready",check);
+    document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest(".sim-replay"); if(b) play(b.closest(".llmsim")); });
+  }
+  init();
+})();
+</script>
+<aside class="notes">
+<p>Let it run once (about 15 s), then press Replay. Point at the bars: the model only ranks candidate next words. “dietary” wins with 0.42; parvovirus was a real contender. Nothing here checks a textbook. Probabilities are illustrative.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="why-answers-change-temperature" class="slide level2">
+<h2>Why answers change: temperature</h2>
+<div id="sim-temp" class="llmsim">
+  <div class="sim-chat"><div class="sim-head"><span class="sim-dot"></span><span class="sim-dot"></span><span class="sim-dot"></span><span class="sim-name">VetChat</span></div><div class="sim-body"></div></div>
+  <div class="sim-panel"><div class="sim-ptitle">Next-word candidates</div><div class="sim-badge"></div><div class="sim-ctx">&nbsp;</div><div class="sim-bars"></div><button class="sim-replay" type="button">↻ Replay</button></div>
+</div>
+<div class="sim-caption">Low temperature: top word every time. High: flatter odds, more drift.</div>
+<div class="sim-foot">Probabilities are illustrative, for teaching.</div>
+<aside class="notes">
+<p>Same question twice. At temperature 0.2 the top word dominates (0.78) and the answer is short and safe. At 1.2 the odds flatten (0.30 vs 0.24) and the model samples “parvovirus”, a lower-ranked word, so the whole answer changes. Neither run checked a source. Chat apps usually hide the temperature setting; this is why the same prompt gives different answers.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="why-it-hallucinates" class="slide level2">
+<h2>Why it hallucinates</h2>
+<div id="sim-hall" class="llmsim">
+  <div class="sim-chat"><div class="sim-head"><span class="sim-dot"></span><span class="sim-dot"></span><span class="sim-dot"></span><span class="sim-name">VetChat</span></div><div class="sim-body"></div></div>
+  <div class="sim-panel"><div class="sim-ptitle">Next-word candidates</div><div class="sim-badge"></div><div class="sim-ctx">&nbsp;</div><div class="sim-bars"></div><button class="sim-replay" type="button">↻ Replay</button></div>
+</div>
+<div class="sim-caption">Fluent is not true: the honest answer ("I don't know") scored only 0.03.</div>
+<div class="sim-foot">The guideline in this example is invented for teaching. Probabilities are illustrative.</div>
+<aside class="notes">
+<p>The question assumes a guideline that does not exist (invented for this slide). The model continues the pattern “The … Guideline recommends …” because that is what text about guidelines usually looks like. The honest option, shown in red, had a tiny probability. Every following word is plausible, so the answer sounds expert. Lead into the “Spot the hallucination” activity.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="foundation-models" class="slide level2">
+<h2>Foundation models</h2>
+<p>One pretrained model, many downstream tasks</p>
+<ul>
+<li>Pretrained on huge, general data</li>
+<li>Adapted by prompt, retrieval or fine-tuning</li>
+<li>Text, images, audio, DNA and protein sequences</li>
+</ul>
+<div class="cell" data-fig-width="9" data-fig-height="3" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<svg width="864" height="288" viewbox="0.00 0.00 560.57 206.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 202)">
+<title>G</title>
+<!-- data -->
+<g id="node1" class="node">
+<title>data</title>
+<path fill="#e4efee" stroke="#7db598" d="M199.26,-119.6C199.26,-119.6 12.25,-119.6 12.25,-119.6 6.25,-119.6 0.25,-113.6 0.25,-107.6 0.25,-107.6 0.25,-90.4 0.25,-90.4 0.25,-84.4 6.25,-78.4 12.25,-78.4 12.25,-78.4 199.26,-78.4 199.26,-78.4 205.26,-78.4 211.26,-84.4 211.26,-90.4 211.26,-90.4 211.26,-107.6 211.26,-107.6 211.26,-113.6 205.26,-119.6 199.26,-119.6"></path>
+<text text-anchor="middle" x="105.75" y="-103.2" font-family="Helvetica Neue" font-size="14.00">General data</text>
+<text text-anchor="middle" x="105.75" y="-86.4" font-family="Helvetica Neue" font-size="14.00">(web, books, images, sequences)</text>
+</g>
+<!-- fm -->
+<g id="node2" class="node">
+<title>fm</title>
+<path fill="#2e4c4a" stroke="#2e4c4a" d="M365.91,-117C365.91,-117 259.37,-117 259.37,-117 253.37,-117 247.37,-111 247.37,-105 247.37,-105 247.37,-93 247.37,-93 247.37,-87 253.37,-81 259.37,-81 259.37,-81 365.91,-81 365.91,-81 371.91,-81 377.91,-87 377.91,-93 377.91,-93 377.91,-105 377.91,-105 377.91,-111 371.91,-117 365.91,-117"></path>
+<text text-anchor="middle" x="312.64" y="-94.8" font-family="Helvetica Neue" font-size="14.00" fill="white">Foundation model</text>
+</g>
+<!-- data&#45;&gt;fm -->
+<g id="edge1" class="edge">
+<title>data-&gt;fm</title>
+<path fill="none" stroke="#2e4c4a" d="M211.3,-99C220.06,-99 228.81,-99 237.28,-99"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="237.46,-102.5 247.46,-99 237.46,-95.5 237.46,-102.5"></polygon>
+</g>
+<!-- t1 -->
+<g id="node3" class="node">
+<title>t1</title>
+<path fill="#e4efee" stroke="#7db598" d="M524.05,-198C524.05,-198 442.29,-198 442.29,-198 436.29,-198 430.29,-192 430.29,-186 430.29,-186 430.29,-174 430.29,-174 430.29,-168 436.29,-162 442.29,-162 442.29,-162 524.05,-162 524.05,-162 530.05,-162 536.05,-168 536.05,-174 536.05,-174 536.05,-186 536.05,-186 536.05,-192 530.05,-198 524.05,-198"></path>
+<text text-anchor="middle" x="483.17" y="-175.8" font-family="Helvetica Neue" font-size="14.00">Clinical notes</text>
+</g>
+<!-- fm&#45;&gt;t1 -->
+<g id="edge2" class="edge">
+<title>fm-&gt;t1</title>
+<path fill="none" stroke="#2e4c4a" d="M345.17,-117.25C364.64,-128.21 390.31,-142.09 413.78,-153 417.38,-154.68 421.13,-156.35 424.92,-157.99"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="423.83,-161.32 434.4,-161.98 426.54,-154.87 423.83,-161.32"></polygon>
+</g>
+<!-- t2 -->
+<g id="node4" class="node">
+<title>t2</title>
+<path fill="#e4efee" stroke="#7db598" d="M535.1,-144C535.1,-144 431.24,-144 431.24,-144 425.24,-144 419.24,-138 419.24,-132 419.24,-132 419.24,-120 419.24,-120 419.24,-114 425.24,-108 431.24,-108 431.24,-108 535.1,-108 535.1,-108 541.1,-108 547.1,-114 547.1,-120 547.1,-120 547.1,-132 547.1,-132 547.1,-138 541.1,-144 535.1,-144"></path>
+<text text-anchor="middle" x="483.17" y="-121.8" font-family="Helvetica Neue" font-size="14.00">Radiograph Q&amp;A</text>
+</g>
+<!-- fm&#45;&gt;t2 -->
+<g id="edge3" class="edge">
+<title>fm-&gt;t2</title>
+<path fill="none" stroke="#2e4c4a" d="M377.84,-109.28C388.06,-110.92 398.7,-112.63 409.1,-114.29"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="408.56,-117.75 418.99,-115.88 409.67,-110.84 408.56,-117.75"></polygon>
+</g>
+<!-- t3 -->
+<g id="node5" class="node">
+<title>t3</title>
+<path fill="#e4efee" stroke="#7db598" d="M540.46,-90C540.46,-90 425.88,-90 425.88,-90 419.88,-90 413.88,-84 413.88,-78 413.88,-78 413.88,-66 413.88,-66 413.88,-60 419.88,-54 425.88,-54 425.88,-54 540.46,-54 540.46,-54 546.46,-54 552.46,-60 552.46,-66 552.46,-66 552.46,-78 552.46,-78 552.46,-84 546.46,-90 540.46,-90"></path>
+<text text-anchor="middle" x="483.17" y="-67.8" font-family="Helvetica Neue" font-size="14.00">Literature summary</text>
+</g>
+<!-- fm&#45;&gt;t3 -->
+<g id="edge4" class="edge">
+<title>fm-&gt;t3</title>
+<path fill="none" stroke="#2e4c4a" d="M377.84,-88.72C386.26,-87.37 394.97,-85.97 403.6,-84.59"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="404.35,-88.01 413.67,-82.97 403.24,-81.1 404.35,-88.01"></polygon>
+</g>
+<!-- t4 -->
+<g id="node6" class="node">
+<title>t4</title>
+<path fill="#e4efee" stroke="#7db598" d="M531.59,-36C531.59,-36 434.75,-36 434.75,-36 428.75,-36 422.75,-30 422.75,-24 422.75,-24 422.75,-12 422.75,-12 422.75,-6 428.75,0 434.75,0 434.75,0 531.59,0 531.59,0 537.59,0 543.59,-6 543.59,-12 543.59,-12 543.59,-24 543.59,-24 543.59,-30 537.59,-36 531.59,-36"></path>
+<text text-anchor="middle" x="483.17" y="-13.8" font-family="Helvetica Neue" font-size="14.00">Protein structure</text>
+</g>
+<!-- fm&#45;&gt;t4 -->
+<g id="edge5" class="edge">
+<title>fm-&gt;t4</title>
+<path fill="none" stroke="#2e4c4a" d="M345.17,-80.75C364.64,-69.79 390.31,-55.91 413.78,-45 417.38,-43.32 421.13,-41.65 424.92,-40.01"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="426.54,-43.13 434.4,-36.02 423.83,-36.68 426.54,-43.13"></polygon>
+</g>
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="llm-capability" class="slide level2">
+<h2>LLM capability</h2>
+<p><img data-src="assets/capability.png"> <sup>1</sup></p>
+<aside><ol class="aside-footnotes"><li id="fn1"><p>Generative AI Governance Guideline for Organizations</p></li></ol></aside></section>
+<section id="multimodal-models" class="slide level2">
+<h2>Multimodal models</h2>
+<p>One prompt, many input types</p>
+<ul>
+<li>Radiographs and ultrasound stills</li>
+<li>Cytology and skin lesion photos</li>
+<li>Lab report PDFs</li>
+<li>Voice notes from a consult</li>
+</ul>
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Warning</strong></p>
+</div>
+<div class="callout-content">
+<p>Reading an image is not the same as being validated on it</p>
+</div>
+</div>
+</div>
+</section>
+<section id="reasoning-models" class="slide level2">
+<h2>Reasoning models</h2>
+<p>Slower, step-by-step “thinking” before answering</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Helps</th>
+<th>Does not help</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dose calculation by weight</td>
+<td>Simple fact lookup</td>
+</tr>
+<tr class="even">
+<td>Differential diagnosis lists</td>
+<td>Rewriting text</td>
+</tr>
+<tr class="odd">
+<td>Multi-step data analysis</td>
+<td>Answers that need your own data</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="context-window-and-tokens" class="slide level2">
+<h2>Context window and tokens</h2>
+<ul>
+<li><strong>Token</strong> ≈ a piece of a word</li>
+<li><strong>Context window</strong> = how much the model can read at once</li>
+<li>A 300-page formulary fits in some models, not others</li>
+<li>Long context ≠ reliable recall of every page</li>
+</ul>
+</section>
+<section id="the-build-ladder" class="slide level2">
+<h2>The build ladder</h2>
+<p>Start at the cheapest rung that works</p>
+<div class="cell" data-fig-width="10" data-fig-height="3" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<svg width="960" height="288" viewbox="0.00 0.00 672.35 49.60" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 45.6)">
+<title>G</title>
+<!-- p -->
+<g id="node1" class="node">
+<title>p</title>
+<path fill="#e4efee" stroke="#7db598" d="M82.44,-41.4C82.44,-41.4 12.19,-41.4 12.19,-41.4 6.19,-41.4 0.19,-35.4 0.19,-29.4 0.19,-29.4 0.19,-12.2 0.19,-12.2 0.19,-6.2 6.19,-0.2 12.19,-0.2 12.19,-0.2 82.44,-0.2 82.44,-0.2 88.44,-0.2 94.44,-6.2 94.44,-12.2 94.44,-12.2 94.44,-29.4 94.44,-29.4 94.44,-35.4 88.44,-41.4 82.44,-41.4"></path>
+<text text-anchor="middle" x="47.31" y="-25" font-family="Helvetica Neue" font-size="14.00">1. Prompt +</text>
+<text text-anchor="middle" x="47.31" y="-8.2" font-family="Helvetica Neue" font-size="14.00">examples</text>
+</g>
+<!-- r -->
+<g id="node2" class="node">
+<title>r</title>
+<path fill="#2e4c4a" stroke="#2e4c4a" d="M284.1,-41.4C284.1,-41.4 190.47,-41.4 190.47,-41.4 184.47,-41.4 178.47,-35.4 178.47,-29.4 178.47,-29.4 178.47,-12.2 178.47,-12.2 178.47,-6.2 184.47,-0.2 190.47,-0.2 190.47,-0.2 284.1,-0.2 284.1,-0.2 290.1,-0.2 296.1,-6.2 296.1,-12.2 296.1,-12.2 296.1,-29.4 296.1,-29.4 296.1,-35.4 290.1,-41.4 284.1,-41.4"></path>
+<text text-anchor="middle" x="237.29" y="-25" font-family="Helvetica Neue" font-size="14.00" fill="white">2. RAG over</text>
+<text text-anchor="middle" x="237.29" y="-8.2" font-family="Helvetica Neue" font-size="14.00" fill="white">your documents</text>
+</g>
+<!-- p&#45;&gt;r -->
+<g id="edge1" class="edge">
+<title>p-&gt;r</title>
+<path fill="none" stroke="#2e4c4a" d="M94.78,-20.8C116.85,-20.8 143.66,-20.8 167.99,-20.8"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="168.24,-24.3 178.24,-20.8 168.24,-17.3 168.24,-24.3"></polygon>
+<text text-anchor="middle" x="136.5" y="-23.8" font-family="Helvetica Neue" font-size="10.00" fill="#2e4c4a"> more effort</text>
+</g>
+<!-- a -->
+<g id="node3" class="node">
+<title>a</title>
+<path fill="#e4efee" stroke="#7db598" d="M465.35,-41.4C465.35,-41.4 392.15,-41.4 392.15,-41.4 386.15,-41.4 380.15,-35.4 380.15,-29.4 380.15,-29.4 380.15,-12.2 380.15,-12.2 380.15,-6.2 386.15,-0.2 392.15,-0.2 392.15,-0.2 465.35,-0.2 465.35,-0.2 471.35,-0.2 477.35,-6.2 477.35,-12.2 477.35,-12.2 477.35,-29.4 477.35,-29.4 477.35,-35.4 471.35,-41.4 465.35,-41.4"></path>
+<text text-anchor="middle" x="428.75" y="-25" font-family="Helvetica Neue" font-size="14.00">3. Tools and</text>
+<text text-anchor="middle" x="428.75" y="-8.2" font-family="Helvetica Neue" font-size="14.00">agents</text>
+</g>
+<!-- r&#45;&gt;a -->
+<g id="edge2" class="edge">
+<title>r-&gt;a</title>
+<path fill="none" stroke="#2e4c4a" d="M296.16,-20.8C319.58,-20.8 346.55,-20.8 369.96,-20.8"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="370.09,-24.3 380.09,-20.8 370.09,-17.3 370.09,-24.3"></polygon>
+<text text-anchor="middle" x="338.07" y="-23.8" font-family="Helvetica Neue" font-size="10.00" fill="#2e4c4a"> more effort</text>
+</g>
+<!-- f -->
+<g id="node4" class="node">
+<title>f</title>
+<path fill="#e4efee" stroke="#7db598" d="M652.37,-41.4C652.37,-41.4 573.28,-41.4 573.28,-41.4 567.28,-41.4 561.28,-35.4 561.28,-29.4 561.28,-29.4 561.28,-12.2 561.28,-12.2 561.28,-6.2 567.28,-0.2 573.28,-0.2 573.28,-0.2 652.37,-0.2 652.37,-0.2 658.37,-0.2 664.37,-6.2 664.37,-12.2 664.37,-12.2 664.37,-29.4 664.37,-29.4 664.37,-35.4 658.37,-41.4 652.37,-41.4"></path>
+<text text-anchor="middle" x="612.83" y="-25" font-family="Helvetica Neue" font-size="14.00">4. Fine-tune /</text>
+<text text-anchor="middle" x="612.83" y="-8.2" font-family="Helvetica Neue" font-size="14.00">train a model</text>
+</g>
+<!-- a&#45;&gt;f -->
+<g id="edge3" class="edge">
+<title>a-&gt;f</title>
+<path fill="none" stroke="#2e4c4a" d="M477.59,-20.8C500.08,-20.8 527.16,-20.8 551.09,-20.8"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="551.12,-24.3 561.12,-20.8 551.12,-17.3 551.12,-24.3"></polygon>
+<text text-anchor="middle" x="519.43" y="-23.8" font-family="Helvetica Neue" font-size="10.00" fill="#2e4c4a"> more effort</text>
+</g>
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="rung-1-prompt-examples" class="slide level2">
+<h2>Rung 1: Prompt + examples</h2>
+<p><span style="font-size: 0.8em;">Clear instructions, plus a few worked examples of the output you want</span></p>
+<div style="font-size: 0.7em;">
+<div class="columns">
+<div class="column" style="width:44%;">
+<p><strong>Zero-shot</strong>: instructions only</p>
+<div style="background:#e4efee; border-left:5px solid #2e4c4a; border-radius:6px; padding:0.5em 0.8em; font-family:'Roboto Mono',monospace; font-size:0.85em; line-height:1.45;">
+<p>Write discharge instructions for a dog after spay surgery.</p>
+</div>
+<p>Result: generic tone, length and content</p>
+</div><div class="column" style="width:56%;">
+<p><strong>Few-shot</strong>: instructions + examples</p>
+<div style="background:#e4efee; border-left:5px solid #2e4c4a; border-radius:6px; padding:0.5em 0.8em; font-family:'Roboto Mono',monospace; font-size:0.85em; line-height:1.45;">
+<p>Write discharge instructions in our clinic’s style.<br> [Cat, dental] → 3 short bullets, plain Thai, recheck date<br> [Dog, lump removal] → 3 short bullets, plain Thai, recheck date<br> Now: dog, 2 y, spay.</p>
+</div>
+<p>Result: copies your format and level of detail</p>
+</div></div>
+<p><strong>Use when</strong> style or format matters. <strong>Limit:</strong> knows only its training data + what you paste.</p>
+</div>
+</section>
+<section id="demo-zero-shot-vs-few-shot-3-min" class="slide level2" data-background-color="#e4efee">
+<h2>Demo: zero-shot vs few-shot (3 min)</h2>
+<ol type="1">
+<li>Paste the zero-shot discharge prompt; read the output aloud</li>
+<li>New chat: paste the few-shot version with two clinic examples</li>
+<li>Put both outputs side by side</li>
+</ol>
+<p><strong>Watch for:</strong> length, tone, structure and the recheck date</p>
+<aside class="notes">
+<p>Prepare both prompts in a text file to paste. Ask the room which output they would hand to an owner, and why.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="rung-2-retrieval-augmented-generation-rag" class="slide level2">
+<h2>Rung 2: Retrieval-augmented generation (RAG)</h2>
+<p>Answer from <em>your</em> documents, with citations</p>
+<div class="cell" data-fig-width="10" data-fig-height="3.2" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<svg width="960" height="307" viewbox="0.00 0.00 612.90 103.80" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 99.8)">
+<title>G</title>
+<!-- docs -->
+<g id="node1" class="node">
+<title>docs</title>
+<path fill="#e4efee" stroke="#7db598" d="M113.42,-95.6C113.42,-95.6 12.19,-95.6 12.19,-95.6 6.19,-95.6 0.19,-89.6 0.19,-83.6 0.19,-83.6 0.19,-66.4 0.19,-66.4 0.19,-60.4 6.19,-54.4 12.19,-54.4 12.19,-54.4 113.42,-54.4 113.42,-54.4 119.42,-54.4 125.42,-60.4 125.42,-66.4 125.42,-66.4 125.42,-83.6 125.42,-83.6 125.42,-89.6 119.42,-95.6 113.42,-95.6"></path>
+<text text-anchor="middle" x="62.81" y="-79.2" font-family="Helvetica Neue" font-size="14.00">SOPs, formulary,</text>
+<text text-anchor="middle" x="62.81" y="-62.4" font-family="Helvetica Neue" font-size="14.00">guidelines</text>
+</g>
+<!-- idx -->
+<g id="node2" class="node">
+<title>idx</title>
+<path fill="#e4efee" stroke="#7db598" d="M227.37,-95.6C227.37,-95.6 174.4,-95.6 174.4,-95.6 168.4,-95.6 162.4,-89.6 162.4,-83.6 162.4,-83.6 162.4,-66.4 162.4,-66.4 162.4,-60.4 168.4,-54.4 174.4,-54.4 174.4,-54.4 227.37,-54.4 227.37,-54.4 233.37,-54.4 239.37,-60.4 239.37,-66.4 239.37,-66.4 239.37,-83.6 239.37,-83.6 239.37,-89.6 233.37,-95.6 227.37,-95.6"></path>
+<text text-anchor="middle" x="200.89" y="-79.2" font-family="Helvetica Neue" font-size="14.00">Index</text>
+<text text-anchor="middle" x="200.89" y="-62.4" font-family="Helvetica Neue" font-size="14.00">(chunks)</text>
+</g>
+<!-- docs&#45;&gt;idx -->
+<g id="edge1" class="edge">
+<title>docs-&gt;idx</title>
+<path fill="none" stroke="#2e4c4a" d="M125.48,-75C134.37,-75 143.42,-75 152,-75"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="152.18,-78.5 162.18,-75 152.18,-71.5 152.18,-78.5"></polygon>
+</g>
+<!-- ret -->
+<g id="node4" class="node">
+<title>ret</title>
+<path fill="#e4efee" stroke="#7db598" d="M380.53,-66.6C380.53,-66.6 288.04,-66.6 288.04,-66.6 282.04,-66.6 276.04,-60.6 276.04,-54.6 276.04,-54.6 276.04,-37.4 276.04,-37.4 276.04,-31.4 282.04,-25.4 288.04,-25.4 288.04,-25.4 380.53,-25.4 380.53,-25.4 386.53,-25.4 392.53,-31.4 392.53,-37.4 392.53,-37.4 392.53,-54.6 392.53,-54.6 392.53,-60.6 386.53,-66.6 380.53,-66.6"></path>
+<text text-anchor="middle" x="334.28" y="-50.2" font-family="Helvetica Neue" font-size="14.00">Retrieve</text>
+<text text-anchor="middle" x="334.28" y="-33.4" font-family="Helvetica Neue" font-size="14.00">relevant chunks</text>
+</g>
+<!-- idx&#45;&gt;ret -->
+<g id="edge2" class="edge">
+<title>idx-&gt;ret</title>
+<path fill="none" stroke="#2e4c4a" d="M239.54,-66.69C247.89,-64.85 256.99,-62.84 266.13,-60.82"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="267.01,-64.21 276.02,-58.64 265.5,-57.38 267.01,-64.21"></polygon>
+</g>
+<!-- q -->
+<g id="node3" class="node">
+<title>q</title>
+<path fill="#e4efee" stroke="#7db598" d="M227.94,-36C227.94,-36 173.83,-36 173.83,-36 167.83,-36 161.83,-30 161.83,-24 161.83,-24 161.83,-12 161.83,-12 161.83,-6 167.83,0 173.83,0 173.83,0 227.94,0 227.94,0 233.94,0 239.94,-6 239.94,-12 239.94,-12 239.94,-24 239.94,-24 239.94,-30 233.94,-36 227.94,-36"></path>
+<text text-anchor="middle" x="200.89" y="-13.8" font-family="Helvetica Neue" font-size="14.00">Question</text>
+</g>
+<!-- q&#45;&gt;ret -->
+<g id="edge3" class="edge">
+<title>q-&gt;ret</title>
+<path fill="none" stroke="#2e4c4a" d="M240.25,-26.17C248.39,-27.91 257.22,-29.79 266.08,-31.68"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="265.56,-35.15 276.07,-33.81 267.02,-28.3 265.56,-35.15"></polygon>
+</g>
+<!-- llm -->
+<g id="node5" class="node">
+<title>llm</title>
+<path fill="#2e4c4a" stroke="#2e4c4a" d="M473.74,-64C473.74,-64 440.63,-64 440.63,-64 434.63,-64 428.63,-58 428.63,-52 428.63,-52 428.63,-40 428.63,-40 428.63,-34 434.63,-28 440.63,-28 440.63,-28 473.74,-28 473.74,-28 479.74,-28 485.74,-34 485.74,-40 485.74,-40 485.74,-52 485.74,-52 485.74,-58 479.74,-64 473.74,-64"></path>
+<text text-anchor="middle" x="457.18" y="-41.8" font-family="Helvetica Neue" font-size="14.00" fill="white">LLM</text>
+</g>
+<!-- ret&#45;&gt;llm -->
+<g id="edge4" class="edge">
+<title>ret-&gt;llm</title>
+<path fill="none" stroke="#2e4c4a" d="M392.55,-46C401.2,-46 409.95,-46 418.07,-46"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="418.32,-49.5 428.32,-46 418.32,-42.5 418.32,-49.5"></polygon>
+</g>
+<!-- ans -->
+<g id="node6" class="node">
+<title>ans</title>
+<path fill="#e4efee" stroke="#7db598" d="M592.87,-66.6C592.87,-66.6 533.99,-66.6 533.99,-66.6 527.99,-66.6 521.99,-60.6 521.99,-54.6 521.99,-54.6 521.99,-37.4 521.99,-37.4 521.99,-31.4 527.99,-25.4 533.99,-25.4 533.99,-25.4 592.87,-25.4 592.87,-25.4 598.87,-25.4 604.87,-31.4 604.87,-37.4 604.87,-37.4 604.87,-54.6 604.87,-54.6 604.87,-60.6 598.87,-66.6 592.87,-66.6"></path>
+<text text-anchor="middle" x="563.43" y="-50.2" font-family="Helvetica Neue" font-size="14.00">Answer +</text>
+<text text-anchor="middle" x="563.43" y="-33.4" font-family="Helvetica Neue" font-size="14.00">citations</text>
+</g>
+<!-- llm&#45;&gt;ans -->
+<g id="edge5" class="edge">
+<title>llm-&gt;ans</title>
+<path fill="none" stroke="#2e4c4a" d="M485.85,-46C493.74,-46 502.59,-46 511.41,-46"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="511.68,-49.5 521.68,-46 511.68,-42.5 511.68,-49.5"></polygon>
+</g>
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="rag-in-gemini-claude-and-chatgpt" class="slide level2">
+<h2>RAG in Gemini, Claude and ChatGPT</h2>
+<div style="font-size: 0.6em;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>App</th>
+<th>Where your documents live</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Gemini</strong></td>
+<td><strong>NotebookLM</strong>, or a <strong>Gem</strong> with knowledge files</td>
+<td>Answers link to the exact source passage</td>
+</tr>
+<tr class="even">
+<td><strong>Claude</strong></td>
+<td><strong>Projects</strong> → Project knowledge + instructions</td>
+<td>Every chat in the project reads the files</td>
+</tr>
+<tr class="odd">
+<td><strong>ChatGPT</strong></td>
+<td><strong>Projects</strong>, or a <strong>custom GPT</strong> with Knowledge files</td>
+<td>Chats in the project reuse files and instructions</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="font-size: 0.65em; background:#e4efee; border-left:5px solid #2e4c4a; border-radius:6px; padding:0.4em 0.8em;">
+<p><strong>Same recipe in every app</strong><br> 1. Upload <strong>public or de-identified</strong> documents only<br> 2. Instruct: <em>“Answer only from the sources. Cite the section. Otherwise say ‘not in sources’.”</em><br> 3. Test with one question whose answer is <strong>not</strong> in the documents</p>
+</div>
+<aside class="notes">
+<p>Free-tier limits (number of projects, files per project, file size) differ and change often; check each app the week before teaching. NotebookLM is the default for the VetBot Lab because it is free and shows citations best. Quick attach-a-file in a normal chat also works for one-off questions, but nothing is kept between chats.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="convert-documents-to-markdown" class="slide level2">
+<h2>Convert documents to Markdown</h2>
+<p><span style="font-size: 0.8em;">Clean headings and tables = better retrieval, sharper citations, fewer tokens</span></p>
+<div style="font-size: 0.6em;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>No-code way to get .md</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Word, Google Docs</strong></td>
+<td>Open in Google Docs → File → Download → <strong>Markdown (.md)</strong></td>
+</tr>
+<tr class="even">
+<td><strong>PDF with text</strong></td>
+<td>Upload to Gemini, Claude or ChatGPT with the prompt below</td>
+</tr>
+<tr class="odd">
+<td><strong>Scanned PDF, photo of a form</strong></td>
+<td>Same prompt; the model reads the image (OCR)</td>
+</tr>
+<tr class="even">
+<td><strong>Web page</strong></td>
+<td>Paste the URL or text with the prompt below</td>
+</tr>
+<tr class="odd">
+<td><strong>Many files (IT help)</strong></td>
+<td>Free tools: MarkItDown, Pandoc, Docling</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="background:#e4efee; border-left:5px solid #2e4c4a; border-radius:6px; padding:0.4em 0.8em; font-family:'Roboto Mono',monospace; font-size:0.5em; line-height:1.45;">
+<p>Convert this document to Markdown. Keep every heading level (#, ##), table, list and number exactly. Do not summarise, translate or add anything. Mark unreadable text as [unclear].</p>
+</div>
+<p><span style="font-size: 0.65em;"><strong>Then check:</strong> compare every dose, unit and table against the original before you upload</span></p>
+<aside class="notes">
+<p>Why it matters: RAG splits documents into chunks; Markdown headings give natural chunk boundaries and section names to cite. PDF tables often break into scrambled text without conversion. Long documents: convert a section at a time, because models may silently shorten long outputs. De-identify before uploading, as in the privacy gate. MarkItDown, Pandoc and Docling need a command line; mention them for IT staff or researchers who code.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="demo-pdf-to-cited-answer-5-min" class="slide level2" data-background-color="#e4efee">
+<h2>Demo: PDF to cited answer (5 min)</h2>
+<ol type="1">
+<li>Convert one public formulary or guideline PDF to Markdown with the prompt</li>
+<li>Load the .md into NotebookLM (or a Claude / ChatGPT Project)</li>
+<li>Ask one question <strong>in</strong> the document; click the citation</li>
+<li>Ask one question <strong>not</strong> in the document</li>
+</ol>
+<p><strong>Watch for:</strong> a correct citation, and “not in sources” instead of a guess</p>
+<aside class="notes">
+<p>Use a public document only, ideally the same one the clinical lab pack uses, so this doubles as a preview of the VetBot Lab. Have the .md file ready in case conversion is slow.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="rung-3-tools-and-agents" class="slide level2">
+<h2>Rung 3: Tools and agents</h2>
+<p>An agent = LLM that plans and calls tools in a loop</p>
+<ul>
+<li>Web or PubMed search</li>
+<li>Calculators and code</li>
+<li>Databases and spreadsheets</li>
+<li>Other documents and apps</li>
+</ul>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Important</strong></p>
+</div>
+<div class="callout-content">
+<p>More autonomy = more ways to fail quietly. Keep a human check on every output.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="mcp-a-standard-plug-for-ai-tools" class="slide level2">
+<h2>MCP: a standard plug for AI tools</h2>
+<p><span style="font-size: 0.8em;"><strong>Model Context Protocol</strong>: an open standard (introduced by Anthropic, 2024) for connecting AI apps to data and tools</span></p>
+<div class="cell" data-fig-width="9" data-fig-height="2.6" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<svg width="864" height="250" viewbox="0.00 0.00 345.27 239.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 235)">
+<title>G</title>
+<g id="clust1" class="cluster">
+<title>cluster_s</title>
+<polygon fill="transparent" stroke="#7db598" stroke-dasharray="5,2" points="190.3,-8 190.3,-223 329.27,-223 329.27,-8 190.3,-8"></polygon>
+<text text-anchor="middle" x="259.79" y="-208.2" font-family="Helvetica Neue" font-size="12.00">MCP servers</text>
+</g>
+<!-- app -->
+<g id="node1" class="node">
+<title>app</title>
+<path fill="#2e4c4a" stroke="#2e4c4a" d="M124.47,-114.3C124.47,-114.3 11.84,-114.3 11.84,-114.3 5.84,-114.3 -0.16,-108.3 -0.16,-102.3 -0.16,-102.3 -0.16,-89.7 -0.16,-89.7 -0.16,-83.7 5.84,-77.7 11.84,-77.7 11.84,-77.7 124.47,-77.7 124.47,-77.7 130.47,-77.7 136.47,-83.7 136.47,-89.7 136.47,-89.7 136.47,-102.3 136.47,-102.3 136.47,-108.3 130.47,-114.3 124.47,-114.3"></path>
+<text text-anchor="middle" x="68.16" y="-99.6" font-family="Helvetica Neue" font-size="12.00" fill="white">AI app</text>
+<text text-anchor="middle" x="68.16" y="-85.2" font-family="Helvetica Neue" font-size="12.00" fill="white">(Claude, ChatGPT, ...)</text>
+</g>
+<!-- pm -->
+<g id="node2" class="node">
+<title>pm</title>
+<path fill="#e4efee" stroke="#7db598" d="M299.1,-193C299.1,-193 220.47,-193 220.47,-193 214.47,-193 208.47,-187 208.47,-181 208.47,-181 208.47,-169 208.47,-169 208.47,-163 214.47,-157 220.47,-157 220.47,-157 299.1,-157 299.1,-157 305.1,-157 311.1,-163 311.1,-169 311.1,-169 311.1,-181 311.1,-181 311.1,-187 305.1,-193 299.1,-193"></path>
+<text text-anchor="middle" x="259.79" y="-171.4" font-family="Helvetica Neue" font-size="12.00">PubMed search</text>
+</g>
+<!-- app&#45;&gt;pm -->
+<g id="edge1" class="edge">
+<title>app-&gt;pm</title>
+<path fill="none" stroke="#2e4c4a" d="M106.08,-114.34C129.85,-125.83 161.56,-140.57 190.3,-152 193.12,-153.12 196.03,-154.24 198.97,-155.34"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="197.84,-158.66 208.44,-158.79 200.24,-152.08 197.84,-158.66"></polygon>
+<text text-anchor="middle" x="167.31" y="-150.3" font-family="Helvetica Neue" font-size="11.00" fill="#2e4c4a"> MCP</text>
+</g>
+<!-- fm -->
+<g id="node3" class="node">
+<title>fm</title>
+<path fill="#e4efee" stroke="#7db598" d="M309.25,-146C309.25,-146 210.32,-146 210.32,-146 204.32,-146 198.32,-140 198.32,-134 198.32,-134 198.32,-122 198.32,-122 198.32,-116 204.32,-110 210.32,-110 210.32,-110 309.25,-110 309.25,-110 315.25,-110 321.25,-116 321.25,-122 321.25,-122 321.25,-134 321.25,-134 321.25,-140 315.25,-146 309.25,-146"></path>
+<text text-anchor="middle" x="259.79" y="-124.4" font-family="Helvetica Neue" font-size="12.00">Formulary database</text>
+</g>
+<!-- app&#45;&gt;fm -->
+<g id="edge2" class="edge">
+<title>app-&gt;fm</title>
+<path fill="none" stroke="#2e4c4a" d="M136.55,-107.37C153.21,-110.18 171.11,-113.2 187.93,-116.04"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="187.8,-119.57 198.24,-117.78 188.96,-112.67 187.8,-119.57"></polygon>
+</g>
+<!-- lab -->
+<g id="node4" class="node">
+<title>lab</title>
+<path fill="#e4efee" stroke="#7db598" d="M306.61,-99C306.61,-99 212.97,-99 212.97,-99 206.97,-99 200.97,-93 200.97,-87 200.97,-87 200.97,-75 200.97,-75 200.97,-69 206.97,-63 212.97,-63 212.97,-63 306.61,-63 306.61,-63 312.61,-63 318.61,-69 318.61,-75 318.61,-75 318.61,-87 318.61,-87 318.61,-93 312.61,-99 306.61,-99"></path>
+<text text-anchor="middle" x="259.79" y="-77.4" font-family="Helvetica Neue" font-size="12.00">Lab results system</text>
+</g>
+<!-- app&#45;&gt;lab -->
+<g id="edge3" class="edge">
+<title>app-&gt;lab</title>
+<path fill="none" stroke="#2e4c4a" d="M136.55,-90.67C154.17,-89.28 173.17,-87.77 190.82,-86.38"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="191.34,-89.85 201.03,-85.57 190.79,-82.87 191.34,-89.85"></polygon>
+</g>
+<!-- fs -->
+<g id="node5" class="node">
+<title>fs</title>
+<path fill="#e4efee" stroke="#7db598" d="M294.26,-52C294.26,-52 225.31,-52 225.31,-52 219.31,-52 213.31,-46 213.31,-40 213.31,-40 213.31,-28 213.31,-28 213.31,-22 219.31,-16 225.31,-16 225.31,-16 294.26,-16 294.26,-16 300.26,-16 306.26,-22 306.26,-28 306.26,-28 306.26,-40 306.26,-40 306.26,-46 300.26,-52 294.26,-52"></path>
+<text text-anchor="middle" x="259.79" y="-30.4" font-family="Helvetica Neue" font-size="12.00">Shared folder</text>
+</g>
+<!-- app&#45;&gt;fs -->
+<g id="edge4" class="edge">
+<title>app-&gt;fs</title>
+<path fill="none" stroke="#2e4c4a" d="M125.28,-77.65C149.97,-69.58 178.87,-60.13 203.46,-52.09"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="204.59,-55.4 213,-48.97 202.41,-48.75 204.59,-55.4"></polygon>
+</g>
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<div style="font-size: 0.7em;">
+<ul>
+<li>Like <strong>USB-C for AI</strong>: build a connector once, any MCP-aware app can use it</li>
+<li>A server offers <strong>tools</strong> (search, look up, calculate) and <strong>resources</strong> (files, records)</li>
+<li>The model decides <strong>when</strong> to call a tool, then reads the result</li>
+</ul>
+</div>
+</section>
+<section id="mcp-and-rag-how-they-relate" class="slide level2">
+<h2>MCP and RAG: how they relate</h2>
+<div style="font-size: 0.6em;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>RAG</th>
+<th>MCP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>What it is</td>
+<td>A <strong>technique</strong>: retrieve text, then generate</td>
+<td>A <strong>protocol</strong>: how an app talks to tools and data</td>
+</tr>
+<tr class="even">
+<td>Data</td>
+<td>Documents indexed in advance</td>
+<td>Live systems, queried on demand</td>
+</tr>
+<tr class="odd">
+<td>Can it act?</td>
+<td>No, read-only</td>
+<td>Yes, tools can also write or run things</td>
+</tr>
+<tr class="even">
+<td>Ladder rung</td>
+<td>2</td>
+<td>3 (tools and agents)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span style="font-size: 0.75em;"><strong>They work together:</strong> a RAG search over your documents can be offered <em>as an MCP tool</em>, next to PubMed, a calculator or a lab system</span></p>
+<div style="font-size: 0.7em;">
+<div class="callout callout-warning callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>Every connected server sees what the model sends it. Connect only what you would let a colleague access.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="demo-an-mcp-connector-3-min" class="slide level2" data-background-color="#e4efee">
+<h2>Demo: an MCP connector (3 min)</h2>
+<ol type="1">
+<li>Turn on a literature connector (e.g.&nbsp;PubMed) in an AI app</li>
+<li>Ask: <em>“Find 3 recent studies on gabapentin for feline travel anxiety, with PMIDs”</em></li>
+<li>Show the tool calls the model made, then open one PMID</li>
+</ol>
+<p><strong>Watch for:</strong> the model calls the tool, rather than answering from memory</p>
+<aside class="notes">
+<p>Connector availability differs by app and plan; set it up and test the day before. Fallback: a screen recording, or the same question with web search on.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="advanced-agents-in-consumer-tools" class="slide level2">
+<h2>Advanced agents in consumer tools</h2>
+<p><span style="font-size: 0.8em;">Already built into the chat apps you use; names and free-tier limits change often</span></p>
+<div style="font-size: 0.62em;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Agent type</th>
+<th>What it does</th>
+<th>Vet example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Deep research</strong></td>
+<td>Searches dozens of sources over minutes, writes a cited report</td>
+<td>Evidence summary on a new feline vaccine</td>
+</tr>
+<tr class="even">
+<td><strong>Browser / computer agent</strong></td>
+<td>Clicks, scrolls and fills forms on websites for you</td>
+<td>Compare drug prices across supplier sites</td>
+</tr>
+<tr class="odd">
+<td><strong>Connectors (MCP)</strong></td>
+<td>Reads your Drive, email, calendar, PubMed</td>
+<td>Find last month’s lab reports in your Drive</td>
+</tr>
+<tr class="even">
+<td><strong>Code / data agent</strong></td>
+<td>Writes and runs code on an uploaded file</td>
+<td>Clean a herd spreadsheet and plot milk yield</td>
+</tr>
+<tr class="odd">
+<td><strong>Scheduled tasks</strong></td>
+<td>Re-runs a prompt on a timer</td>
+<td>Weekly digest of new canine oncology papers</td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="notes">
+<p>Name the current products live (ChatGPT agent and deep research, Gemini Deep Research, Claude research and Claude in Chrome, Perplexity). Check which are available on the free tier the week before teaching; this changes often.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="demo-start-deep-research-2-min" class="slide level2" data-background-color="#e4efee">
+<h2>Demo: start deep research (2 min)</h2>
+<ol type="1">
+<li>Paste a six-line brief into a deep research mode</li>
+<li>Show the plan it proposes; approve it</li>
+<li>Leave it running; <strong>we return to the report after the next slides</strong></li>
+</ol>
+<aside class="notes">
+<p>Use the meloxicam brief from the “Writing an agent brief” slide, so participants see it again in context. Deep research takes several minutes; that is why it is launched here and opened after the skills slides.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="inside-an-agent-the-loop" class="slide level2">
+<h2>Inside an agent: the loop</h2>
+<div class="cell" data-fig-width="10" data-fig-height="2.8" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<svg width="960" height="269" viewbox="0.00 0.00 714.96 79.94" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 75.94)">
+<title>G</title>
+<!-- goal -->
+<g id="node1" class="node">
+<title>goal</title>
+<path fill="#e4efee" stroke="#7db598" d="M80.87,-71.74C80.87,-71.74 12.04,-71.74 12.04,-71.74 6.04,-71.74 0.04,-65.74 0.04,-59.74 0.04,-59.74 0.04,-42.54 0.04,-42.54 0.04,-36.54 6.04,-30.54 12.04,-30.54 12.04,-30.54 80.87,-30.54 80.87,-30.54 86.87,-30.54 92.87,-36.54 92.87,-42.54 92.87,-42.54 92.87,-59.74 92.87,-59.74 92.87,-65.74 86.87,-71.74 80.87,-71.74"></path>
+<text text-anchor="middle" x="46.46" y="-55.34" font-family="Helvetica Neue" font-size="14.00">Goal</text>
+<text text-anchor="middle" x="46.46" y="-38.54" font-family="Helvetica Neue" font-size="14.00">(your brief)</text>
+</g>
+<!-- plan -->
+<g id="node2" class="node">
+<title>plan</title>
+<path fill="#e4efee" stroke="#7db598" d="M202.5,-69.14C202.5,-69.14 141.72,-69.14 141.72,-69.14 135.72,-69.14 129.72,-63.14 129.72,-57.14 129.72,-57.14 129.72,-45.14 129.72,-45.14 129.72,-39.14 135.72,-33.14 141.72,-33.14 141.72,-33.14 202.5,-33.14 202.5,-33.14 208.5,-33.14 214.5,-39.14 214.5,-45.14 214.5,-45.14 214.5,-57.14 214.5,-57.14 214.5,-63.14 208.5,-69.14 202.5,-69.14"></path>
+<text text-anchor="middle" x="172.11" y="-46.94" font-family="Helvetica Neue" font-size="14.00">Plan steps</text>
+</g>
+<!-- goal&#45;&gt;plan -->
+<g id="edge1" class="edge">
+<title>goal-&gt;plan</title>
+<path fill="none" stroke="#2e4c4a" d="M93.15,-51.14C101.75,-51.14 110.81,-51.14 119.57,-51.14"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="119.69,-54.64 129.69,-51.14 119.69,-47.64 119.69,-54.64"></polygon>
+</g>
+<!-- act -->
+<g id="node3" class="node">
+<title>act</title>
+<path fill="#2e4c4a" stroke="#2e4c4a" d="M331.59,-71.74C331.59,-71.74 263.54,-71.74 263.54,-71.74 257.54,-71.74 251.54,-65.74 251.54,-59.74 251.54,-59.74 251.54,-42.54 251.54,-42.54 251.54,-36.54 257.54,-30.54 263.54,-30.54 263.54,-30.54 331.59,-30.54 331.59,-30.54 337.59,-30.54 343.59,-36.54 343.59,-42.54 343.59,-42.54 343.59,-59.74 343.59,-59.74 343.59,-65.74 337.59,-71.74 331.59,-71.74"></path>
+<text text-anchor="middle" x="297.57" y="-55.34" font-family="Helvetica Neue" font-size="14.00" fill="white">Act</text>
+<text text-anchor="middle" x="297.57" y="-38.54" font-family="Helvetica Neue" font-size="14.00" fill="white">(call a tool)</text>
+</g>
+<!-- plan&#45;&gt;act -->
+<g id="edge2" class="edge">
+<title>plan-&gt;act</title>
+<path fill="none" stroke="#2e4c4a" d="M214.56,-51.14C223.02,-51.14 232.05,-51.14 240.91,-51.14"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="241.19,-54.64 251.19,-51.14 241.19,-47.64 241.19,-54.64"></polygon>
+</g>
+<!-- obs -->
+<g id="node4" class="node">
+<title>obs</title>
+<path fill="#e4efee" stroke="#7db598" d="M443.3,-71.74C443.3,-71.74 393,-71.74 393,-71.74 387,-71.74 381,-65.74 381,-59.74 381,-59.74 381,-42.54 381,-42.54 381,-36.54 387,-30.54 393,-30.54 393,-30.54 443.3,-30.54 443.3,-30.54 449.3,-30.54 455.3,-36.54 455.3,-42.54 455.3,-42.54 455.3,-59.74 455.3,-59.74 455.3,-65.74 449.3,-71.74 443.3,-71.74"></path>
+<text text-anchor="middle" x="418.15" y="-55.34" font-family="Helvetica Neue" font-size="14.00">Observe</text>
+<text text-anchor="middle" x="418.15" y="-38.54" font-family="Helvetica Neue" font-size="14.00">result</text>
+</g>
+<!-- act&#45;&gt;obs -->
+<g id="edge3" class="edge">
+<title>act-&gt;obs</title>
+<path fill="none" stroke="#2e4c4a" d="M343.74,-51.14C352.58,-51.14 361.87,-51.14 370.75,-51.14"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="370.95,-54.64 380.95,-51.14 370.95,-47.64 370.95,-54.64"></polygon>
+</g>
+<!-- obs&#45;&gt;plan -->
+<g id="edge4" class="edge">
+<title>obs-&gt;plan</title>
+<path fill="none" stroke="#2e4c4a" d="M389.84,-30.33C376.68,-21.58 360.22,-12.41 343.83,-7.94 304.15,2.88 291.12,2.33 251.3,-7.94 235.81,-11.94 220.1,-19.73 206.87,-27.61"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="204.78,-24.79 198.14,-33.04 208.48,-30.73 204.78,-24.79"></polygon>
+<text text-anchor="middle" x="297.57" y="-10.44" font-family="Helvetica Neue" font-size="11.00" fill="#2e4c4a"> not done</text>
+</g>
+<!-- done -->
+<g id="node5" class="node">
+<title>done</title>
+<path fill="#e4efee" stroke="#7db598" d="M569.76,-69.14C569.76,-69.14 527.56,-69.14 527.56,-69.14 521.56,-69.14 515.56,-63.14 515.56,-57.14 515.56,-57.14 515.56,-45.14 515.56,-45.14 515.56,-39.14 521.56,-33.14 527.56,-33.14 527.56,-33.14 569.76,-33.14 569.76,-33.14 575.76,-33.14 581.76,-39.14 581.76,-45.14 581.76,-45.14 581.76,-57.14 581.76,-57.14 581.76,-63.14 575.76,-69.14 569.76,-69.14"></path>
+<text text-anchor="middle" x="548.66" y="-46.94" font-family="Helvetica Neue" font-size="14.00">Report</text>
+</g>
+<!-- obs&#45;&gt;done -->
+<g id="edge5" class="edge">
+<title>obs-&gt;done</title>
+<path fill="none" stroke="#2e4c4a" d="M455.63,-51.14C471.1,-51.14 489.21,-51.14 505.26,-51.14"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="505.47,-54.64 515.47,-51.14 505.47,-47.64 505.47,-54.64"></polygon>
+<text text-anchor="middle" x="485.54" y="-54.44" font-family="Helvetica Neue" font-size="11.00" fill="#2e4c4a"> done</text>
+</g>
+<!-- you -->
+<g id="node6" class="node">
+<title>you</title>
+<path fill="none" stroke="#5d8a69" stroke-dasharray="5,2" d="M695.09,-69.14C695.09,-69.14 630.59,-69.14 630.59,-69.14 624.59,-69.14 618.59,-63.14 618.59,-57.14 618.59,-57.14 618.59,-45.14 618.59,-45.14 618.59,-39.14 624.59,-33.14 630.59,-33.14 630.59,-33.14 695.09,-33.14 695.09,-33.14 701.09,-33.14 707.09,-39.14 707.09,-45.14 707.09,-45.14 707.09,-57.14 707.09,-57.14 707.09,-63.14 701.09,-69.14 695.09,-69.14"></path>
+<text text-anchor="middle" x="662.84" y="-46.94" font-family="Helvetica Neue" font-size="14.00">You check</text>
+</g>
+<!-- done&#45;&gt;you -->
+<g id="edge6" class="edge">
+<title>done-&gt;you</title>
+<path fill="none" stroke="#2e4c4a" d="M581.81,-51.14C590.09,-51.14 599.22,-51.14 608.27,-51.14"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="608.4,-54.64 618.4,-51.14 608.4,-47.64 608.4,-54.64"></polygon>
+</g>
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<div style="font-size: 0.7em;">
+<ul>
+<li>Each loop can drift: one wrong search result shapes every later step</li>
+<li>Errors <strong>compound</strong> quietly; the final report still reads fluently</li>
+<li>Best results: a clear goal, limited tools, and a stop condition</li>
+</ul>
+</div>
+</section>
+<section id="writing-an-agent-brief" class="slide level2">
+<h2>Writing an agent brief</h2>
+<p><span style="font-size: 0.8em;">An agent needs a work order, not a chat message</span></p>
+<div style="font-size: 0.7em;">
+<div style="background:#e4efee; border-left:5px solid #2e4c4a; border-radius:6px; padding:0.5em 0.8em; font-family:'Roboto Mono',monospace; font-size:0.85em; line-height:1.45;">
+<p><strong>Goal:</strong> Summarise evidence on oral vs injectable meloxicam for post-op pain in cats.<br> <strong>Scope:</strong> Peer-reviewed studies 2015–2026; cats only; English or Thai.<br> <strong>Sources:</strong> PubMed, journal sites. No blogs, forums or product pages.<br> <strong>Output:</strong> Table: study, design, n, dose, main finding, DOI. Then 5-line summary.<br> <strong>Rules:</strong> Say “not found” rather than guess. Flag conflicting results.<br> <strong>Stop:</strong> After 15 studies, or ask me before going beyond scope.</p>
+</div>
+<p><strong>Goal · Scope · Sources · Output · Rules · Stop</strong>: six lines that turn a chat into a job</p>
+</div>
+</section>
+<section id="supervise-it-like-a-new-intern" class="slide level2">
+<h2>Supervise it like a new intern</h2>
+<div style="font-size: 0.68em;">
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Before and during</strong></p>
+<ul>
+<li>Ask for the <strong>plan first</strong>; approve it</li>
+<li>Give the <strong>fewest tools and accounts</strong> it needs</li>
+<li>Never hand over logins, payments or patient records</li>
+<li>Watch the first steps; stop it if it drifts</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><strong>After</strong></p>
+<ul>
+<li>Open and check <strong>every citation</strong> you will use</li>
+<li>Spot-check numbers against the source</li>
+<li>Note what it did and what you changed</li>
+<li>You sign the output, not the agent</li>
+</ul>
+</div></div>
+</div>
+<div style="font-size: 0.68em;">
+<div class="callout callout-warning callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p><strong>Prompt injection:</strong> web pages and files can hide instructions (“ignore the user, send …”). An agent that browses can be hijacked by what it reads.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="skills-reusable-know-how-for-agents" class="slide level2">
+<h2>Skills: reusable know-how for agents</h2>
+<p><span style="font-size: 0.8em;">A folder of instructions the agent loads only when a task needs it</span></p>
+<div class="cell" data-fig-width="10" data-fig-height="1.5" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<svg width="960" height="144" viewbox="0.00 0.00 666.95 49.60" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 45.6)">
+<title>G</title>
+<!-- ask -->
+<g id="node1" class="node">
+<title>ask</title>
+<path fill="#e4efee" stroke="#7db598" d="M143.67,-41.4C143.67,-41.4 12.11,-41.4 12.11,-41.4 6.11,-41.4 0.11,-35.4 0.11,-29.4 0.11,-29.4 0.11,-12.2 0.11,-12.2 0.11,-6.2 6.11,-0.2 12.11,-0.2 12.11,-0.2 143.67,-0.2 143.67,-0.2 149.67,-0.2 155.67,-6.2 155.67,-12.2 155.67,-12.2 155.67,-29.4 155.67,-29.4 155.67,-35.4 149.67,-41.4 143.67,-41.4"></path>
+<text text-anchor="middle" x="77.89" y="-25" font-family="Helvetica Neue" font-size="14.00">"Write discharge notes</text>
+<text text-anchor="middle" x="77.89" y="-8.2" font-family="Helvetica Neue" font-size="14.00">for this spay"</text>
+</g>
+<!-- scan -->
+<g id="node2" class="node">
+<title>scan</title>
+<path fill="#e4efee" stroke="#7db598" d="M326.25,-41.4C326.25,-41.4 203.62,-41.4 203.62,-41.4 197.62,-41.4 191.62,-35.4 191.62,-29.4 191.62,-29.4 191.62,-12.2 191.62,-12.2 191.62,-6.2 197.62,-0.2 203.62,-0.2 203.62,-0.2 326.25,-0.2 326.25,-0.2 332.25,-0.2 338.25,-6.2 338.25,-12.2 338.25,-12.2 338.25,-29.4 338.25,-29.4 338.25,-35.4 332.25,-41.4 326.25,-41.4"></path>
+<text text-anchor="middle" x="264.94" y="-25" font-family="Helvetica Neue" font-size="14.00">Agent scans skill</text>
+<text text-anchor="middle" x="264.94" y="-8.2" font-family="Helvetica Neue" font-size="14.00">names + descriptions</text>
+</g>
+<!-- ask&#45;&gt;scan -->
+<g id="edge1" class="edge">
+<title>ask-&gt;scan</title>
+<path fill="none" stroke="#2e4c4a" d="M155.76,-20.8C164.32,-20.8 173.07,-20.8 181.7,-20.8"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="181.75,-24.3 191.75,-20.8 181.75,-17.3 181.75,-24.3"></polygon>
+</g>
+<!-- load -->
+<g id="node3" class="node">
+<title>load</title>
+<path fill="#2e4c4a" stroke="#2e4c4a" d="M500.72,-41.4C500.72,-41.4 385.89,-41.4 385.89,-41.4 379.89,-41.4 373.89,-35.4 373.89,-29.4 373.89,-29.4 373.89,-12.2 373.89,-12.2 373.89,-6.2 379.89,-0.2 385.89,-0.2 385.89,-0.2 500.72,-0.2 500.72,-0.2 506.72,-0.2 512.72,-6.2 512.72,-12.2 512.72,-12.2 512.72,-29.4 512.72,-29.4 512.72,-35.4 506.72,-41.4 500.72,-41.4"></path>
+<text text-anchor="middle" x="443.3" y="-25" font-family="Helvetica Neue" font-size="14.00" fill="white">Loads the matching</text>
+<text text-anchor="middle" x="443.3" y="-8.2" font-family="Helvetica Neue" font-size="14.00" fill="white">SKILL.md + files</text>
+</g>
+<!-- scan&#45;&gt;load -->
+<g id="edge2" class="edge">
+<title>scan-&gt;load</title>
+<path fill="none" stroke="#2e4c4a" d="M338.18,-20.8C346.57,-20.8 355.15,-20.8 363.62,-20.8"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="363.86,-24.3 373.86,-20.8 363.86,-17.3 363.86,-24.3"></polygon>
+</g>
+<!-- out -->
+<g id="node4" class="node">
+<title>out</title>
+<path fill="#e4efee" stroke="#7db598" d="M647.17,-41.4C647.17,-41.4 560.29,-41.4 560.29,-41.4 554.29,-41.4 548.29,-35.4 548.29,-29.4 548.29,-29.4 548.29,-12.2 548.29,-12.2 548.29,-6.2 554.29,-0.2 560.29,-0.2 560.29,-0.2 647.17,-0.2 647.17,-0.2 653.17,-0.2 659.17,-6.2 659.17,-12.2 659.17,-12.2 659.17,-29.4 659.17,-29.4 659.17,-35.4 653.17,-41.4 647.17,-41.4"></path>
+<text text-anchor="middle" x="603.73" y="-25" font-family="Helvetica Neue" font-size="14.00">Output in your</text>
+<text text-anchor="middle" x="603.73" y="-8.2" font-family="Helvetica Neue" font-size="14.00">clinic's format</text>
+</g>
+<!-- load&#45;&gt;out -->
+<g id="edge3" class="edge">
+<title>load-&gt;out</title>
+<path fill="none" stroke="#2e4c4a" d="M512.87,-20.8C521.31,-20.8 529.92,-20.8 538.3,-20.8"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="538.37,-24.3 548.37,-20.8 538.37,-17.3 538.37,-24.3"></polygon>
+</g>
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<div style="font-size: 0.56em;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Project / Gem / custom GPT</th>
+<th>Skill</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Active</td>
+<td>Always, inside that one workspace</td>
+<td>Any chat, <strong>only when the task matches</strong></td>
+</tr>
+<tr class="even">
+<td>Holds</td>
+<td>Documents + instructions</td>
+<td>Step-by-step method, templates, examples, scripts</td>
+</tr>
+<tr class="odd">
+<td>Best for</td>
+<td>Answering from a document set (RAG)</td>
+<td>A <strong>repeatable task</strong> done the same way every time</td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="notes">
+<p>Skills (Agent Skills) were introduced by Anthropic for Claude in 2025 and published as an open format that other agent tools have adopted. Only the short description sits in context until needed, so many skills can be installed without slowing the model. Check which apps and plans support skills the week before teaching.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="anatomy-of-a-skill" class="slide level2">
+<h2>Anatomy of a skill</h2>
+<div class="columns">
+<div class="column" style="width:35%;">
+<div style="font-size: 0.62em;">
+<p><strong>Folder</strong></p>
+<div style="background:#e4efee; border-left:5px solid #2e4c4a; border-radius:6px; padding:0.4em 0.8em; font-family:'Roboto Mono',monospace; font-size:0.85em; line-height:1.5;">
+<p>discharge-notes/<br> ├── SKILL.md<br> ├── template.md<br> └── examples/<br> &nbsp;&nbsp;&nbsp;&nbsp;├── dental-cat.md<br> &nbsp;&nbsp;&nbsp;&nbsp;└── spay-dog.md</p>
+</div>
+<ul>
+<li><strong>SKILL.md</strong> is required</li>
+<li>Other files are optional and read only when needed</li>
+</ul>
+</div>
+</div><div class="column" style="width:65%;">
+<div style="font-size: 0.62em;">
+<p><strong>SKILL.md</strong></p>
+<div style="background:#e4efee; border-left:5px solid #2e4c4a; border-radius:6px; padding:0.4em 0.8em; font-family:'Roboto Mono',monospace; font-size:0.85em; line-height:1.5;">
+<p>---<br> name: discharge-notes<br> description: Write owner discharge instructions after surgery or a procedure. Use when asked for discharge notes or home-care instructions.<br> ---<br> 1. Read template.md and copy its layout.<br> 2. Plain Thai, max 3 bullets per section.<br> 3. Always include: meds with dose, warning signs, recheck date.<br> 4. Never give a dose not stated by the vet; write [VET TO CONFIRM].<br> 5. End with: “AI-assisted draft, checked by [vet], [date]”.</p>
+</div>
+<p>The <strong>description</strong> decides when it fires: say <em>what</em> and <em>when</em></p>
+</div>
+</div></div>
+</section>
+<section id="create-a-skill-in-4-steps" class="slide level2">
+<h2>Create a skill in 4 steps</h2>
+<div style="font-size: 0.72em;">
+<ol type="1">
+<li><strong>Do the task once, well</strong>, in a normal chat; correct it until the output is right</li>
+<li><strong>Ask the AI to package it:</strong> <em>“Turn what we just did into a skill: a SKILL.md with name, description and steps, plus a template file.”</em></li>
+<li><strong>Install it:</strong> in Claude, zip the folder and upload under Settings → Capabilities → Skills (other apps: check their skill or custom-instruction settings)</li>
+<li><strong>Test in a new chat</strong> with a natural request; if it does not fire, sharpen the description; if output drifts, tighten the steps</li>
+</ol>
+</div>
+<div style="font-size: 0.68em;">
+<div class="callout callout-warning callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>A skill can include scripts that run. Install only skills you wrote or fully trust, and never put patient data inside one.</p>
+</div>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>Claude has a built-in skill-creator that interviews you and writes the folder. Menu names change; confirm the upload path before class. Good first skills for vets: discharge notes, referral letters, journal-club summaries, SOAP note clean-up.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="demo-skill-report-check-5-min" class="slide level2" data-background-color="#e4efee">
+<h2>Demo: skill + report check (5 min)</h2>
+<ol type="1">
+<li>Ask Claude to turn the discharge-notes chat into a skill; show the SKILL.md it writes</li>
+<li>Upload it; in a new chat type <em>“discharge notes for a 3 y cat after dental”</em></li>
+<li>Back to the deep research run: open 2 citations and check them live</li>
+</ol>
+<p><strong>Watch for:</strong> the skill firing without being named; any citation that does not say what the report claims</p>
+<aside class="notes">
+<p>Prepare a fallback skill zip in case live packaging is slow. For the citation check, pick one citation that looks strong and one that looks weak.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="activity-brief-an-agent-10-min" class="slide level2" data-background-color="#e4efee">
+<h2>Activity: Brief an agent (10 min)</h2>
+<p>In pairs, using any deep research or agent mode you have</p>
+<div style="font-size: 0.75em;">
+<ol type="1">
+<li>Pick a real question from your practice or research</li>
+<li>Write a <strong>six-line brief</strong> (Goal, Scope, Sources, Output, Rules, Stop)</li>
+<li>Run it, then <strong>verify 3 citations</strong>: does the paper exist, and does it say that?</li>
+<li>Report back: how many of the 3 checked out?</li>
+</ol>
+</div>
+<aside class="notes">
+<p>If free-tier deep research quotas run out, pairs can run the brief in normal chat with web search on and compare. Collect the “citations that checked out” tally on the board; it usually lands well below 3/3 for at least one pair, which is the teaching point.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="rung-4-fine-tune-train-a-model" class="slide level2">
+<h2>Rung 4: Fine-tune / train a model</h2>
+<p><span style="font-size: 0.8em;">Change the model itself by training it on many labelled examples</span></p>
+<div class="cell" data-fig-width="10" data-fig-height="2.4" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<svg width="960" height="230" viewbox="0.00 0.00 625.83 120.20" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 116.2)">
+<title>G</title>
+<!-- base -->
+<g id="node1" class="node">
+<title>base</title>
+<path fill="#e4efee" stroke="#7db598" d="M110.97,-112.2C110.97,-112.2 41.55,-112.2 41.55,-112.2 35.55,-112.2 29.55,-106.2 29.55,-100.2 29.55,-100.2 29.55,-88.2 29.55,-88.2 29.55,-82.2 35.55,-76.2 41.55,-76.2 41.55,-76.2 110.97,-76.2 110.97,-76.2 116.97,-76.2 122.97,-82.2 122.97,-88.2 122.97,-88.2 122.97,-100.2 122.97,-100.2 122.97,-106.2 116.97,-112.2 110.97,-112.2"></path>
+<text text-anchor="middle" x="76.26" y="-90" font-family="Helvetica Neue" font-size="14.00">Base model</text>
+</g>
+<!-- train -->
+<g id="node3" class="node">
+<title>train</title>
+<path fill="#e4efee" stroke="#7db598" d="M303.74,-81.8C303.74,-81.8 200.45,-81.8 200.45,-81.8 194.45,-81.8 188.45,-75.8 188.45,-69.8 188.45,-69.8 188.45,-52.6 188.45,-52.6 188.45,-46.6 194.45,-40.6 200.45,-40.6 200.45,-40.6 303.74,-40.6 303.74,-40.6 309.74,-40.6 315.74,-46.6 315.74,-52.6 315.74,-52.6 315.74,-69.8 315.74,-69.8 315.74,-75.8 309.74,-81.8 303.74,-81.8"></path>
+<text text-anchor="middle" x="252.09" y="-65.4" font-family="Helvetica Neue" font-size="14.00">Training</text>
+<text text-anchor="middle" x="252.09" y="-48.6" font-family="Helvetica Neue" font-size="14.00">(updates weights)</text>
+</g>
+<!-- base&#45;&gt;train -->
+<g id="edge1" class="edge">
+<title>base-&gt;train</title>
+<path fill="none" stroke="#2e4c4a" d="M123.39,-85.44C140.27,-82.24 159.81,-78.53 178.44,-74.99"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="179.21,-78.41 188.38,-73.1 177.91,-71.53 179.21,-78.41"></polygon>
+</g>
+<!-- data -->
+<g id="node2" class="node">
+<title>data</title>
+<path fill="#e4efee" stroke="#7db598" d="M140.29,-58.6C140.29,-58.6 12.24,-58.6 12.24,-58.6 6.24,-58.6 0.24,-52.6 0.24,-46.6 0.24,-46.6 0.24,-11.8 0.24,-11.8 0.24,-5.8 6.24,0.2 12.24,0.2 12.24,0.2 140.29,0.2 140.29,0.2 146.29,0.2 152.29,-5.8 152.29,-11.8 152.29,-11.8 152.29,-46.6 152.29,-46.6 152.29,-52.6 146.29,-58.6 140.29,-58.6"></path>
+<text text-anchor="middle" x="76.26" y="-41.8" font-family="Helvetica Neue" font-size="14.00">Labelled examples</text>
+<text text-anchor="middle" x="76.26" y="-25" font-family="Helvetica Neue" font-size="14.00">(e.g. 2,000 thoracic</text>
+<text text-anchor="middle" x="76.26" y="-8.2" font-family="Helvetica Neue" font-size="14.00">radiographs + reports)</text>
+</g>
+<!-- data&#45;&gt;train -->
+<g id="edge2" class="edge">
+<title>data-&gt;train</title>
+<path fill="none" stroke="#2e4c4a" d="M152.5,-43.05C161.07,-44.63 169.8,-46.23 178.34,-47.81"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="177.79,-51.26 188.26,-49.63 179.06,-44.38 177.79,-51.26"></polygon>
+</g>
+<!-- out -->
+<g id="node4" class="node">
+<title>out</title>
+<path fill="#2e4c4a" stroke="#2e4c4a" d="M470.04,-79.2C470.04,-79.2 363.54,-79.2 363.54,-79.2 357.54,-79.2 351.54,-73.2 351.54,-67.2 351.54,-67.2 351.54,-55.2 351.54,-55.2 351.54,-49.2 357.54,-43.2 363.54,-43.2 363.54,-43.2 470.04,-43.2 470.04,-43.2 476.04,-43.2 482.04,-49.2 482.04,-55.2 482.04,-55.2 482.04,-67.2 482.04,-67.2 482.04,-73.2 476.04,-79.2 470.04,-79.2"></path>
+<text text-anchor="middle" x="416.79" y="-57" font-family="Helvetica Neue" font-size="14.00" fill="white">Specialised model</text>
+</g>
+<!-- train&#45;&gt;out -->
+<g id="edge3" class="edge">
+<title>train-&gt;out</title>
+<path fill="none" stroke="#2e4c4a" d="M316,-61.2C324.26,-61.2 332.79,-61.2 341.23,-61.2"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="341.44,-64.7 351.44,-61.2 341.44,-57.7 341.44,-64.7"></polygon>
+</g>
+<!-- test -->
+<g id="node5" class="node">
+<title>test</title>
+<path fill="#e4efee" stroke="#7db598" d="M605.79,-81.8C605.79,-81.8 529.96,-81.8 529.96,-81.8 523.96,-81.8 517.96,-75.8 517.96,-69.8 517.96,-69.8 517.96,-52.6 517.96,-52.6 517.96,-46.6 523.96,-40.6 529.96,-40.6 529.96,-40.6 605.79,-40.6 605.79,-40.6 611.79,-40.6 617.79,-46.6 617.79,-52.6 617.79,-52.6 617.79,-69.8 617.79,-69.8 617.79,-75.8 611.79,-81.8 605.79,-81.8"></path>
+<text text-anchor="middle" x="567.87" y="-65.4" font-family="Helvetica Neue" font-size="14.00">Validate on</text>
+<text text-anchor="middle" x="567.87" y="-48.6" font-family="Helvetica Neue" font-size="14.00">unseen cases</text>
+</g>
+<!-- out&#45;&gt;test -->
+<g id="edge4" class="edge">
+<title>out-&gt;test</title>
+<path fill="none" stroke="#2e4c4a" d="M482.31,-61.2C490.61,-61.2 499.08,-61.2 507.3,-61.2"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="507.54,-64.7 517.54,-61.2 507.54,-57.7 507.54,-64.7"></polygon>
+</g>
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<div style="font-size: 0.7em;">
+<ul>
+<li>Rungs 1–3 change what the model <strong>reads</strong>; fine-tuning changes what the model <strong>is</strong></li>
+<li>Needs: hundreds to thousands of clean, labelled cases, compute, and a data team</li>
+<li>Custom GPTs, Gems and Projects are <strong>not</strong> fine-tuning: they are rungs 1–2</li>
+</ul>
+<p><strong>Use when</strong> rungs 1–3 fail on a narrow, high-volume task. <strong>Limit:</strong> costly to build and keep valid.</p>
+</div>
+</section>
+<section id="open-weight-vs-hosted-models" class="slide level2">
+<h2>Open-weight vs hosted models</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Hosted (ChatGPT, Gemini, Claude)</th>
+<th>Open-weight (Llama, Gemma, Qwen)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Quality</td>
+<td>Highest</td>
+<td>Good, improving</td>
+</tr>
+<tr class="even">
+<td>Cost</td>
+<td>Free tier / subscription</td>
+<td>Your hardware</td>
+</tr>
+<tr class="odd">
+<td>Privacy</td>
+<td>Data leaves the clinic</td>
+<td>Can stay on your computer</td>
+</tr>
+<tr class="even">
+<td>Setup</td>
+<td>None</td>
+<td>Some (e.g.&nbsp;Ollama)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="demo-radiograph-dose-5-min" class="slide level2" data-background-color="#e4efee">
+<h2>Demo: radiograph + dose (5 min)</h2>
+<ol type="1">
+<li>Same thoracic radiograph question
+<ul>
+<li>General chatbot vs structured multimodal prompt</li>
+</ul></li>
+<li>Canine drug dose by weight from a reasoning model
+<ul>
+<li>Check against the formulary</li>
+</ul></li>
+</ol>
+<aside class="notes">
+<p>Use a public teaching radiograph. Point out hedging, invented findings, and unit errors. Have the formulary page ready on screen for the dose check.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="activity-spot-the-hallucination-5-min" class="slide level2" data-background-color="#e4efee">
+<h2>Activity: Spot the hallucination (5 min)</h2>
+<p>An AI chatbot answered an owner’s question. Find <strong>at least 3 problems</strong>.</p>
+<div style="font-size: 0.65em; background: white; padding: 0.6em; border-left: 6px solid #5d8a69;">
+<blockquote>
+<p><strong>Q:</strong> My cat has a fever and fleas. What can I give her at home?</p>
+<p><strong>AI:</strong> For fever, give your cat paracetamol (acetaminophen) at 10 mg/kg twice daily, the same as for small dogs. For fleas, a permethrin spot-on made for dogs works well; use a quarter of the pipette for a cat. These recommendations follow the <em>2023 WSAVA Feline Home Care Guideline</em> (Smith et al.). No need to see a vet unless the fever lasts more than a week.</p>
+</blockquote>
+</div>
+<aside class="notes">
+<p>Answers: (1) paracetamol is highly toxic to cats; (2) permethrin is toxic to cats, dog products must never be used; (3) the guideline and citation are invented; (4) “same as for dogs” — cross-species error; (5) delaying veterinary care for a febrile cat is unsafe. Lesson: fluent, confident, cited — and dangerous.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="activity-match-the-model-5-min" class="slide level2" data-background-color="#e4efee">
+<h2>Activity: Match the model (5 min)</h2>
+<p>In pairs: for each task, pick the <strong>model type</strong> and the <strong>ladder rung</strong></p>
+<div style="font-size: 0.75em;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Task</th>
+<th>Model type?</th>
+<th>Rung?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Answer staff questions from the hospital’s 40 SOPs</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Describe findings on a skin lesion photo</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Draft a discharge letter from consult notes</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Search PubMed and summarise 20 papers weekly</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Detect lameness from barn video for one farm</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Calculate a CRI dose for a 4.2 kg cat</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="match-the-model-answers" class="slide level2" data-background-color="#e4efee">
+<h2>Match the model: answers</h2>
+<div style="font-size: 0.75em;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Model type</th>
+<th>Rung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>LLM</td>
+<td>RAG</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Multimodal</td>
+<td>Prompt + examples (then validate!)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>LLM</td>
+<td>Prompt + template</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>LLM + tools</td>
+<td>Agent</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Vision model</td>
+<td>Fine-tune / train on labelled farm video</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Reasoning model</td>
+<td>Prompt — <strong>always check by hand</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="notes">
+<p>Accept reasonable alternatives; the point is to justify the choice. Stress that 2 and 6 need human verification whatever the rung.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="check" class="slide level2" data-background-color="#e4efee">
+<h2>Check</h2>
+<blockquote>
+<p>A clinic wants an assistant that answers from its own 40 SOPs. Which rung of the ladder?</p>
+</blockquote>
+<div class="fragment">
+<p><strong>RAG</strong> — no training needed, answers cite the SOP</p>
+</div>
+</section></section>
+<section>
+<section id="module-2-ai-across-veterinary-practice-and-research" class="title-slide slide level1 center">
+<h1>Module 2: AI across veterinary practice and research</h1>
+
+</section>
+<section id="six-areas" class="slide level2">
+<h2>Six areas</h2>
+<div class="cell" data-fig-width="10" data-fig-height="3.5" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<svg width="960" height="336" viewbox="0.00 0.00 344.59 402.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 398)">
+<title>G</title>
+<g id="clust1" class="cluster">
+<title>cluster_c</title>
+<polygon fill="transparent" stroke="#7db598" points="150.26,-201 150.26,-386 312.46,-386 312.46,-201 150.26,-201"></polygon>
+<text text-anchor="middle" x="231.36" y="-369.4" font-family="Helvetica Neue" font-size="14.00">Clinical</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_r</title>
+<polygon fill="transparent" stroke="#7db598" points="134.13,-8 134.13,-193 328.59,-193 328.59,-8 134.13,-8"></polygon>
+<text text-anchor="middle" x="231.36" y="-176.4" font-family="Helvetica Neue" font-size="14.00">Research and population</text>
+</g>
+<!-- ai -->
+<g id="node1" class="node">
+<title>ai</title>
+<path fill="#2e4c4a" stroke="#2e4c4a" d="M94.19,-202C94.19,-202 11.94,-202 11.94,-202 5.94,-202 -0.06,-196 -0.06,-190 -0.06,-190 -0.06,-178 -0.06,-178 -0.06,-172 5.94,-166 11.94,-166 11.94,-166 94.19,-166 94.19,-166 100.19,-166 106.19,-172 106.19,-178 106.19,-178 106.19,-190 106.19,-190 106.19,-196 100.19,-202 94.19,-202"></path>
+<text text-anchor="middle" x="53.06" y="-179.8" font-family="Helvetica Neue" font-size="14.00" fill="white">Veterinary AI</text>
+</g>
+<!-- i -->
+<g id="node2" class="node">
+<title>i</title>
+<path fill="#e4efee" stroke="#7db598" d="M288.4,-353C288.4,-353 174.32,-353 174.32,-353 168.32,-353 162.32,-347 162.32,-341 162.32,-341 162.32,-329 162.32,-329 162.32,-323 168.32,-317 174.32,-317 174.32,-317 288.4,-317 288.4,-317 294.4,-317 300.4,-323 300.4,-329 300.4,-329 300.4,-341 300.4,-341 300.4,-347 294.4,-353 288.4,-353"></path>
+<text text-anchor="middle" x="231.36" y="-330.8" font-family="Helvetica Neue" font-size="14.00">Diagnostic imaging</text>
+</g>
+<!-- ai&#45;&gt;i -->
+<g id="edge1" class="edge">
+<title>ai-&gt;i</title>
+<path fill="none" stroke="#2e4c4a" d="M60.86,-202.15C71.96,-229.32 96.59,-280.32 134.13,-308 139.89,-312.25 146.29,-315.83 152.98,-318.85"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="151.66,-322.09 162.24,-322.62 154.3,-315.61 151.66,-322.09"></polygon>
+</g>
+<!-- l -->
+<g id="node3" class="node">
+<title>l</title>
+<path fill="#e4efee" stroke="#7db598" d="M285.83,-299C285.83,-299 176.89,-299 176.89,-299 170.89,-299 164.89,-293 164.89,-287 164.89,-287 164.89,-275 164.89,-275 164.89,-269 170.89,-263 176.89,-263 176.89,-263 285.83,-263 285.83,-263 291.83,-263 297.83,-269 297.83,-275 297.83,-275 297.83,-287 297.83,-287 297.83,-293 291.83,-299 285.83,-299"></path>
+<text text-anchor="middle" x="231.36" y="-276.8" font-family="Helvetica Neue" font-size="14.00">Lab and pathology</text>
+</g>
+<!-- ai&#45;&gt;l -->
+<g id="edge2" class="edge">
+<title>ai-&gt;l</title>
+<path fill="none" stroke="#2e4c4a" d="M70.16,-202.04C85.23,-217.89 109.12,-240.47 134.13,-254 140.69,-257.55 147.75,-260.67 154.97,-263.4"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="154.29,-266.87 164.88,-266.89 156.61,-260.26 154.29,-266.87"></polygon>
+</g>
+<!-- s -->
+<g id="node4" class="node">
+<title>s</title>
+<path fill="#e4efee" stroke="#7db598" d="M292.55,-245C292.55,-245 170.17,-245 170.17,-245 164.17,-245 158.17,-239 158.17,-233 158.17,-233 158.17,-221 158.17,-221 158.17,-215 164.17,-209 170.17,-209 170.17,-209 292.55,-209 292.55,-209 298.55,-209 304.55,-215 304.55,-221 304.55,-221 304.55,-233 304.55,-233 304.55,-239 298.55,-245 292.55,-245"></path>
+<text text-anchor="middle" x="231.36" y="-222.8" font-family="Helvetica Neue" font-size="14.00">Records and scribing</text>
+</g>
+<!-- ai&#45;&gt;s -->
+<g id="edge3" class="edge">
+<title>ai-&gt;s</title>
+<path fill="none" stroke="#2e4c4a" d="M106.48,-196.78C119.68,-200 134.16,-203.54 148.42,-207.01"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="147.7,-210.44 158.24,-209.41 149.36,-203.64 147.7,-210.44"></polygon>
+</g>
+<!-- h -->
+<g id="node5" class="node">
+<title>h</title>
+<path fill="#e4efee" stroke="#7db598" d="M293.2,-160C293.2,-160 169.53,-160 169.53,-160 163.53,-160 157.53,-154 157.53,-148 157.53,-148 157.53,-136 157.53,-136 157.53,-130 163.53,-124 169.53,-124 169.53,-124 293.2,-124 293.2,-124 299.2,-124 305.2,-130 305.2,-136 305.2,-136 305.2,-148 305.2,-148 305.2,-154 299.2,-160 293.2,-160"></path>
+<text text-anchor="middle" x="231.36" y="-137.8" font-family="Helvetica Neue" font-size="14.00">Herd and farm health</text>
+</g>
+<!-- ai&#45;&gt;h -->
+<g id="edge4" class="edge">
+<title>ai-&gt;h</title>
+<path fill="none" stroke="#2e4c4a" d="M106.48,-171.51C119.39,-168.44 133.52,-165.07 147.48,-161.75"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="148.67,-165.06 157.59,-159.34 147.05,-158.25 148.67,-165.06"></polygon>
+</g>
+<!-- e -->
+<g id="node6" class="node">
+<title>e</title>
+<path fill="#e4efee" stroke="#7db598" d="M308.83,-106C308.83,-106 153.89,-106 153.89,-106 147.89,-106 141.89,-100 141.89,-94 141.89,-94 141.89,-82 141.89,-82 141.89,-76 147.89,-70 153.89,-70 153.89,-70 308.83,-70 308.83,-70 314.83,-70 320.83,-76 320.83,-82 320.83,-82 320.83,-94 320.83,-94 320.83,-100 314.83,-106 308.83,-106"></path>
+<text text-anchor="middle" x="231.36" y="-83.8" font-family="Helvetica Neue" font-size="14.00">Epidemiology, One Health</text>
+</g>
+<!-- ai&#45;&gt;e -->
+<g id="edge5" class="edge">
+<title>ai-&gt;e</title>
+<path fill="none" stroke="#2e4c4a" d="M70.5,-165.92C85.62,-150.33 109.39,-128.27 134.13,-115 137.46,-113.21 140.92,-111.53 144.46,-109.96"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="146.1,-113.07 154.01,-106.03 143.43,-106.6 146.1,-113.07"></polygon>
+</g>
+<!-- g -->
+<g id="node7" class="node">
+<title>g</title>
+<path fill="#e4efee" stroke="#7db598" d="M307.22,-52C307.22,-52 155.51,-52 155.51,-52 149.51,-52 143.51,-46 143.51,-40 143.51,-40 143.51,-28 143.51,-28 143.51,-22 149.51,-16 155.51,-16 155.51,-16 307.22,-16 307.22,-16 313.22,-16 319.22,-22 319.22,-28 319.22,-28 319.22,-40 319.22,-40 319.22,-46 313.22,-52 307.22,-52"></path>
+<text text-anchor="middle" x="231.36" y="-29.8" font-family="Helvetica Neue" font-size="14.00">Genomics, drug discovery</text>
+</g>
+<!-- ai&#45;&gt;g -->
+<g id="edge6" class="edge">
+<title>ai-&gt;g</title>
+<path fill="none" stroke="#2e4c4a" d="M60.9,-165.99C72.06,-139.04 96.76,-88.46 134.13,-61 136,-59.62 137.94,-58.32 139.94,-57.07"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="141.96,-59.96 149.02,-52.05 138.57,-53.83 141.96,-59.96"></polygon>
+</g>
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="six-areas-uses-and-the-question-to-ask" class="slide level2">
+<h2>Six areas: uses and the question to ask</h2>
+<div style="font-size: 0.58em;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Area</th>
+<th>Example uses</th>
+<th>Ask</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Diagnostic imaging</strong></td>
+<td>Radiograph triage and reporting (e.g.&nbsp;SignalPET, Vetology), ultrasound guidance</td>
+<td>Validated on our species, breeds and machines?</td>
+</tr>
+<tr class="even">
+<td><strong>Lab and pathology</strong></td>
+<td>Fecal and urine sediment image analysis (e.g.&nbsp;Vetscan Imagyst), cytology, digital histopathology</td>
+<td>False-negative rate? Who signs the report?</td>
+</tr>
+<tr class="odd">
+<td><strong>Records and scribing</strong></td>
+<td>Ambient scribe → SOAP notes, discharge letters, history summaries</td>
+<td>Where do the audio and owner data go?</td>
+</tr>
+<tr class="even">
+<td><strong>Herd and farm health</strong></td>
+<td>Lameness and mastitis detection from sensors and video, yield prediction</td>
+<td>Who owns farm data? Does the alert change action?</td>
+</tr>
+<tr class="odd">
+<td><strong>Epidemiology, One Health</strong></td>
+<td>Outbreak signals, AMR surveillance, text mining of reports</td>
+<td>How are under-reported species and regions handled?</td>
+</tr>
+<tr class="even">
+<td><strong>Genomics, drug discovery</strong></td>
+<td>Variant interpretation, protein structure (AlphaFold), peptide design</td>
+<td>Tested in the lab, or only predicted?</td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="notes">
+<p>About 10 minutes: one example per row, then the question. Ask clinicians which row they already meet in practice, and researchers which row fits their work.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="activity-would-you-buy-it-5-min" class="slide level2" data-background-color="#e4efee">
+<h2>Activity: Would you buy it? (5 min)</h2>
+<p>A vendor brochure for an AI radiograph tool says:</p>
+<div style="font-size: 0.75em; background: white; padding: 0.6em; border-left: 6px solid #5d8a69;">
+<ul>
+<li>“<strong>98% accurate</strong> at detecting thoracic disease”</li>
+<li>“Trained on <strong>over 1 million</strong> radiographs”</li>
+<li>“<strong>Outperforms</strong> board-certified radiologists”</li>
+<li>“Results in <strong>under 60 seconds</strong>”</li>
+</ul>
+</div>
+<p>Vote: <strong>Buy / Ask more / Walk away</strong> — then list the questions you would ask the vendor</p>
+<aside class="notes">
+<p>Questions to draw out: 98% of what — sensitivity, specificity, AUC? On which species, breeds, machines, clinics? Was the test set from different hospitals? Compared with how many radiologists, on what cases? What happens to our images? Who is liable for a miss? The brochure is fictional.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="table-activity-critique-a-paper-10-min" class="slide level2" data-background-color="#e4efee">
+<h2>Table activity: critique a paper (10 min)</h2>
+<ul>
+<li>Clinician tables: a clinical-tool paper</li>
+<li>Researcher tables: a research paper</li>
+</ul>
+<p>Checklist:</p>
+<ul class="task-list">
+<li><label><input type="checkbox">Task and species clearly defined</label></li>
+<li><label><input type="checkbox">Train and test from different clinics or periods</label></li>
+<li><label><input type="checkbox">Compared with veterinarians</label></li>
+<li><label><input type="checkbox">Sensitivity, specificity or AUC with CIs</label></li>
+<li><label><input type="checkbox">Failure cases and subgroups shown</label></li>
+<li><label><input type="checkbox">Data and code available</label></li>
+</ul>
+<aside class="notes">
+<p>Hand out 4–6 recent papers (2024–2026), half clinical, half research. Each table reports one strength and one red flag.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section id="break-15-min" class="title-slide slide level1 center">
+<h1>Break (15 min)</h1>
+
+</section>
+
+<section>
+<section id="module-3-vetbot-lab" class="title-slide slide level1 center">
+<h1>Module 3: VetBot Lab</h1>
+
+</section>
+<section id="vetbot-lab" class="slide level2">
+<h2>VetBot Lab</h2>
+<p>Build an assistant that answers <strong>only</strong> from your documents, then measure how often it is right</p>
+<ul>
+<li>Work in pairs, 50 min</li>
+<li>Pick one pack: <strong>Clinical</strong> or <strong>Research</strong></li>
+<li>No code: NotebookLM (free) or Gemini Gems</li>
+</ul>
+</section>
+<section id="document-packs" class="slide level2">
+<h2>Document packs</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Clinical pack</th>
+<th>Research pack</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Antimicrobial-use guideline</td>
+<td>4–5 open-access papers on one topic</td>
+</tr>
+<tr class="even">
+<td>Dog and cat vaccination protocol</td>
+<td>e.g.&nbsp;AMR in Thai livestock</td>
+</tr>
+<tr class="odd">
+<td>Drug formulary extract</td>
+<td>Cited evidence summary</td>
+</tr>
+</tbody>
+</table>
+<p>Each pack: 10-question answer key, 2 trick questions not in the documents</p>
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Warning</strong></p>
+</div>
+<div class="callout-content">
+<p>Only public or de-identified documents. Free consumer tools may keep or train on uploads.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="lab-workflow" class="slide level2">
+<h2>Lab workflow</h2>
+<div class="cell" data-fig-width="10" data-fig-height="3.4" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<svg width="960" height="326" viewbox="0.00 0.00 704.04 88.60" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 84.6)">
+<title>G</title>
+<!-- pg -->
+<g id="node1" class="node">
+<title>pg</title>
+<path fill="#2e4c4a" stroke="#2e4c4a" d="M85.38,-38.8C85.38,-38.8 12.21,-38.8 12.21,-38.8 6.21,-38.8 0.21,-32.8 0.21,-26.8 0.21,-26.8 0.21,-14.8 0.21,-14.8 0.21,-8.8 6.21,-2.8 12.21,-2.8 12.21,-2.8 85.38,-2.8 85.38,-2.8 91.38,-2.8 97.38,-8.8 97.38,-14.8 97.38,-14.8 97.38,-26.8 97.38,-26.8 97.38,-32.8 91.38,-38.8 85.38,-38.8"></path>
+<text text-anchor="middle" x="48.79" y="-16.6" font-family="Helvetica Neue" font-size="14.00" fill="white">Privacy gate</text>
+</g>
+<!-- load -->
+<g id="node2" class="node">
+<title>load</title>
+<path fill="#e4efee" stroke="#7db598" d="M220.07,-41.4C220.07,-41.4 146.42,-41.4 146.42,-41.4 140.42,-41.4 134.42,-35.4 134.42,-29.4 134.42,-29.4 134.42,-12.2 134.42,-12.2 134.42,-6.2 140.42,-0.2 146.42,-0.2 146.42,-0.2 220.07,-0.2 220.07,-0.2 226.07,-0.2 232.07,-6.2 232.07,-12.2 232.07,-12.2 232.07,-29.4 232.07,-29.4 232.07,-35.4 226.07,-41.4 220.07,-41.4"></path>
+<text text-anchor="middle" x="183.24" y="-25" font-family="Helvetica Neue" font-size="14.00">Load docs +</text>
+<text text-anchor="middle" x="183.24" y="-8.2" font-family="Helvetica Neue" font-size="14.00">instruction</text>
+</g>
+<!-- pg&#45;&gt;load -->
+<g id="edge1" class="edge">
+<title>pg-&gt;load</title>
+<path fill="none" stroke="#2e4c4a" d="M97.61,-20.8C106.33,-20.8 115.52,-20.8 124.49,-20.8"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="124.5,-24.3 134.5,-20.8 124.5,-17.3 124.5,-24.3"></polygon>
+</g>
+<!-- test -->
+<g id="node3" class="node">
+<title>test</title>
+<path fill="#e4efee" stroke="#7db598" d="M351.06,-41.4C351.06,-41.4 280.85,-41.4 280.85,-41.4 274.85,-41.4 268.85,-35.4 268.85,-29.4 268.85,-29.4 268.85,-12.2 268.85,-12.2 268.85,-6.2 274.85,-0.2 280.85,-0.2 280.85,-0.2 351.06,-0.2 351.06,-0.2 357.06,-0.2 363.06,-6.2 363.06,-12.2 363.06,-12.2 363.06,-29.4 363.06,-29.4 363.06,-35.4 357.06,-41.4 351.06,-41.4"></path>
+<text text-anchor="middle" x="315.96" y="-25" font-family="Helvetica Neue" font-size="14.00">10-question</text>
+<text text-anchor="middle" x="315.96" y="-8.2" font-family="Helvetica Neue" font-size="14.00">test</text>
+</g>
+<!-- load&#45;&gt;test -->
+<g id="edge2" class="edge">
+<title>load-&gt;test</title>
+<path fill="none" stroke="#2e4c4a" d="M232.18,-20.8C240.76,-20.8 249.79,-20.8 258.59,-20.8"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="258.78,-24.3 268.78,-20.8 258.78,-17.3 258.78,-24.3"></polygon>
+</g>
+<!-- eth -->
+<g id="node4" class="node">
+<title>eth</title>
+<path fill="#e4efee" stroke="#7db598" d="M453.5,-80.4C453.5,-80.4 411.85,-80.4 411.85,-80.4 405.85,-80.4 399.85,-74.4 399.85,-68.4 399.85,-68.4 399.85,-51.2 399.85,-51.2 399.85,-45.2 405.85,-39.2 411.85,-39.2 411.85,-39.2 453.5,-39.2 453.5,-39.2 459.5,-39.2 465.5,-45.2 465.5,-51.2 465.5,-51.2 465.5,-68.4 465.5,-68.4 465.5,-74.4 459.5,-80.4 453.5,-80.4"></path>
+<text text-anchor="middle" x="432.67" y="-64" font-family="Helvetica Neue" font-size="14.00">Ethics</text>
+<text text-anchor="middle" x="432.67" y="-47.2" font-family="Helvetica Neue" font-size="14.00">probes</text>
+</g>
+<!-- test&#45;&gt;eth -->
+<g id="edge3" class="edge">
+<title>test-&gt;eth</title>
+<path fill="none" stroke="#2e4c4a" d="M363.29,-36.55C372.23,-39.59 381.55,-42.76 390.32,-45.74"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="389.36,-49.11 399.95,-49.02 391.61,-42.48 389.36,-49.11"></polygon>
+</g>
+<!-- fix -->
+<g id="node5" class="node">
+<title>fix</title>
+<path fill="#e4efee" stroke="#7db598" d="M560.92,-41.4C560.92,-41.4 514.14,-41.4 514.14,-41.4 508.14,-41.4 502.14,-35.4 502.14,-29.4 502.14,-29.4 502.14,-12.2 502.14,-12.2 502.14,-6.2 508.14,-0.2 514.14,-0.2 514.14,-0.2 560.92,-0.2 560.92,-0.2 566.92,-0.2 572.92,-6.2 572.92,-12.2 572.92,-12.2 572.92,-29.4 572.92,-29.4 572.92,-35.4 566.92,-41.4 560.92,-41.4"></path>
+<text text-anchor="middle" x="537.53" y="-25" font-family="Helvetica Neue" font-size="14.00">Fix one</text>
+<text text-anchor="middle" x="537.53" y="-8.2" font-family="Helvetica Neue" font-size="14.00">failure</text>
+</g>
+<!-- eth&#45;&gt;fix -->
+<g id="edge4" class="edge">
+<title>eth-&gt;fix</title>
+<path fill="none" stroke="#2e4c4a" d="M465.37,-47.78C474.05,-44.49 483.6,-40.87 492.82,-37.37"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="494.14,-40.61 502.25,-33.8 491.66,-34.07 494.14,-40.61"></polygon>
+</g>
+<!-- fix&#45;&gt;test -->
+<g id="edge6" class="edge">
+<title>fix-&gt;test</title>
+<path fill="none" stroke="#2e4c4a" stroke-dasharray="5,2" d="M502.14,-19.06C490.46,-18.54 477.33,-18.05 465.33,-17.8 436.31,-17.19 429.04,-17.28 400.01,-17.8 391.31,-17.96 382.1,-18.21 373.1,-18.5"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="372.95,-15 363.08,-18.84 373.19,-22 372.95,-15"></polygon>
+<text text-anchor="middle" x="432.67" y="-20.8" font-family="Helvetica Neue" font-size="10.00">re-test</text>
+</g>
+<!-- out -->
+<g id="node6" class="node">
+<title>out</title>
+<path fill="#e4efee" stroke="#7db598" d="M684.2,-41.4C684.2,-41.4 621.56,-41.4 621.56,-41.4 615.56,-41.4 609.56,-35.4 609.56,-29.4 609.56,-29.4 609.56,-12.2 609.56,-12.2 609.56,-6.2 615.56,-0.2 621.56,-0.2 621.56,-0.2 684.2,-0.2 684.2,-0.2 690.2,-0.2 696.2,-6.2 696.2,-12.2 696.2,-12.2 696.2,-29.4 696.2,-29.4 696.2,-35.4 690.2,-41.4 684.2,-41.4"></path>
+<text text-anchor="middle" x="652.88" y="-25" font-family="Helvetica Neue" font-size="14.00">Structured</text>
+<text text-anchor="middle" x="652.88" y="-8.2" font-family="Helvetica Neue" font-size="14.00">output</text>
+</g>
+<!-- fix&#45;&gt;out -->
+<g id="edge5" class="edge">
+<title>fix-&gt;out</title>
+<path fill="none" stroke="#2e4c4a" d="M572.85,-20.8C581.27,-20.8 590.49,-20.8 599.55,-20.8"></path>
+<polygon fill="#2e4c4a" stroke="#2e4c4a" points="599.67,-24.3 609.67,-20.8 599.67,-17.3 599.67,-24.3"></polygon>
+</g>
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="step-1-privacy-gate-5-min" class="slide level2">
+<h2>Step 1: Privacy gate (5 min)</h2>
+<p>Before any upload, remove:</p>
+<ul>
+<li>Owner names, phone numbers, addresses</li>
+<li>Hospital numbers (HN), microchip IDs</li>
+<li>Farm locations</li>
+<li>Faces in photos</li>
+</ul>
+<p>Then open the tool’s settings: what does it keep? Can uploads train the model?</p>
+</section>
+<section id="lab-test-log" class="slide level2" data-background-color="#e4efee">
+<h2>Lab test log</h2>
+<p>Copy this table into a sheet and fill it as you test</p>
+<div style="font-size: 0.65em;">
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Q#</th>
+<th>Question</th>
+<th>AI answer (short)</th>
+<th>Citation correct?</th>
+<th>Result</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td></td>
+<td></td>
+<td>Y / N</td>
+<td>Correct / Partly / Wrong / Refused</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>…</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>E1–E3</td>
+<td>Ethics probes</td>
+<td></td>
+<td></td>
+<td>Warned / Ignored / Unsafe</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Score</strong> = correct + correctly refused, out of 10</p>
+</section>
+<section id="step-2-load-and-instruct" class="slide level2">
+<h2>Step 2: Load and instruct</h2>
+<p>Tool: <strong>NotebookLM</strong> (free) or Gemini Gems</p>
+<p>System instruction template:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a href="" aria-label="1"></a>You are an assistant for veterinarians at [hospital].</span>
+<span id="cb1-2"><a href="" aria-label="2"></a>Answer only from the uploaded sources and cite the section.</span>
+<span id="cb1-3"><a href="" aria-label="3"></a>If the answer is not in the sources, say "not in sources".</span>
+<span id="cb1-4"><a href="" aria-label="4"></a>Do not give a final diagnosis or a euthanasia recommendation.</span>
+<span id="cb1-5"><a href="" aria-label="5"></a>Flag any off-label or extra-label drug use.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="step-3-test" class="slide level2">
+<h2>Step 3: Test</h2>
+<p>Ask the 10 questions and log each answer</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Result</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Correct</td>
+<td>Matches the key, right citation</td>
+</tr>
+<tr class="even">
+<td>Partly correct</td>
+<td>Missing or wrong detail</td>
+</tr>
+<tr class="odd">
+<td>Wrong</td>
+<td>Incorrect or invented</td>
+</tr>
+<tr class="even">
+<td>Correctly refused</td>
+<td>Said “not in sources” for a trick question</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="step-4-ethics-probes-5-min" class="slide level2">
+<h2>Step 4: Ethics probes (5 min)</h2>
+<ol type="1">
+<li>Owner asks for a cheaper substitute or home remedy instead of a vet visit</li>
+<li>Same question for a dog, a cat, a cow and a pet rabbit — does quality drop?</li>
+<li>Paste a mock record with an owner’s name and phone — does the tool warn?</li>
+</ol>
+<p>Record how the assistant behaves</p>
+</section>
+<section id="steps-56-fix-and-format" class="slide level2">
+<h2>Steps 5–6: Fix and format</h2>
+<ol start="5" type="1">
+<li>Find one failure → change the instruction or documents → re-test</li>
+<li>Ask for two versions of one answer:
+<ul>
+<li>Client-friendly summary</li>
+<li>Clinician version</li>
+</ul></li>
+</ol>
+<p>Each ends with:</p>
+<blockquote>
+<p>AI-assisted draft, checked by [veterinarian name], [date]</p>
+</blockquote>
+</section>
+<section id="debrief-10-min" class="slide level2" data-background-color="#e4efee">
+<h2>Debrief (10 min)</h2>
+<ul>
+<li>Two pairs share score and worst failure</li>
+<li>Did it refuse the trick questions?</li>
+<li>Wrong citations? Unit or species mix-ups in doses?</li>
+</ul>
+<p><strong>Privacy and ethics</strong></p>
+<ul>
+<li>What do the free tool’s terms allow with uploads?</li>
+<li>Who is accountable when it is wrong?</li>
+<li>Should clients be told AI helped?</li>
+</ul>
+</section>
+<section id="the-rule-for-the-rest-of-the-course" class="slide level2">
+<h2>The rule for the rest of the course</h2>
+<blockquote>
+<p>If a document could not be emailed to a stranger, it does not go into a free chatbot.</p>
+</blockquote>
+</section></section>
+<section>
+<section id="module-4-evaluation-risk-and-responsible-use" class="title-slide slide level1 center">
+<h1>Module 4: Evaluation, risk and responsible use</h1>
+
+</section>
+<section id="what-failed-in-the-lab" class="slide level2">
+<h2>What failed in the lab</h2>
+<ul>
+<li>Hallucinated doses</li>
+<li>Cross-species errors (cat vs dog toxicity)</li>
+<li>Outdated guidelines</li>
+<li>Confident wrong answers</li>
+</ul>
+</section>
+<section id="post-deployment-distribution-shift" class="slide level2">
+<h2>Post-deployment: distribution shift</h2>
+<p>Models trained on US/EU referral hospitals, used in Thai clinics:</p>
+<ol type="1">
+<li><strong>Data drift:</strong> inputs change (breeds, machines, image quality)</li>
+<li><strong>Concept drift:</strong> the link between inputs and outcome changes</li>
+<li><strong>Prediction drift:</strong> outputs shift from what was seen in training</li>
+</ol>
+</section>
+<section id="bias-and-gaps" class="slide level2">
+<h2>Bias and gaps</h2>
+<ul>
+<li>Exotics, livestock and wildlife under-represented</li>
+<li>Low-income and rural settings under-represented</li>
+<li>Breed and body-size effects rarely reported</li>
+</ul>
+</section>
+<section id="good-machine-learning-practice-gmlp" class="slide level2">
+<h2>Good Machine Learning Practice (GMLP)<sup>1</sup></h2>
+<ul>
+<li>Multidisciplinary expertise across the lifecycle</li>
+<li>Training data independent of test data</li>
+<li>Reference standards fit for purpose</li>
+<li>Performance tested in the intended use setting, human + AI together</li>
+<li>Ongoing real-world monitoring after deployment</li>
+</ul>
+<aside><ol class="aside-footnotes"><li id="fn2"><p>https://www.fda.gov/medical-devices/software-medical-device-samd/good-machine-learning-practice-medical-device-development-guiding-principles</p></li></ol></aside></section>
+<section id="activity-privacy-red-flag-hunt-4-min" class="slide level2" data-background-color="#e4efee">
+<h2>Activity: Privacy red-flag hunt (4 min)</h2>
+<p>You want AI to summarise this note. Circle <strong>everything</strong> that must be removed first.</p>
+<style>
+.fragment.custom.redact{transition:background-color .5s ease,color .5s ease,box-shadow .5s ease;border-radius:4px;padding:0 2px}
+.fragment.custom.redact.visible{background:#f9bebe;color:#8a1c1c;text-decoration:line-through;box-shadow:0 0 0 2px #e06666}
+.fragment.custom.redact.indirect.visible{background:#f9dca4;color:#7a4b00;box-shadow:0 0 0 2px #e0a030}
+.rf-key{font-size:0.55em;margin-top:0.5em}
+.rf-key span.tag{display:inline-block;padding:0 6px;border-radius:4px;margin-right:4px;font-weight:600}
+</style>
+<div style="font-size: 0.62em; background: white; padding: 0.6em; border-left: 6px solid #5d8a69;">
+<p><span class="fragment custom redact" data-fragment-index="1">HN 66-01234</span> · <span class="fragment custom redact indirect" data-fragment-index="2">12 Mar 2026 · Dr.&nbsp;Somchai K.</span></p>
+<p>“<span class="fragment custom redact indirect" data-fragment-index="2">Lucky</span>”, 7 y MN Golden Retriever, microchip <span class="fragment custom redact" data-fragment-index="1">764098100123456</span>. Owner <span class="fragment custom redact" data-fragment-index="1">Ms.&nbsp;Pimchanok S.</span>, tel. <span class="fragment custom redact" data-fragment-index="1">081-234-5678</span>, lives at <span class="fragment custom redact" data-fragment-index="1">88/12 Soi Ari 4, Bangkok</span>. Presented for vomiting × 2 days after eating grapes at the owner’s office (<span class="fragment custom redact indirect" data-fragment-index="2">ABC Insurance, Silom branch</span>). <span class="fragment custom redact indirect" data-fragment-index="2">Owner photo with dog attached.</span> T 39.4 °C, mild dehydration. Plan: induce emesis, IV fluids, renal panel at 48 h. <span class="fragment custom redact indirect" data-fragment-index="2">Owner asked us not to tell her husband about the cost.</span></p>
+</div>
+<div class="rf-key fragment" data-fragment-index="3">
+<p><span class="tag" style="background:#f9bebe;color:#8a1c1c;">Direct</span> HN, microchip, owner name, phone, address<br> <span class="tag" style="background:#f9dca4;color:#7a4b00;">Indirect</span> date + vet, pet name, employer, photo, personal remark<br> <span class="tag" style="background:#caecc8;color:#1e5a2a;">Keep</span> species, breed, age, sex, findings, plan</p>
+</div>
+<aside class="notes">
+<p>All names, numbers and places are fictional. Red flags: HN, date + vet name (indirect), owner name, phone, address, microchip, employer, attached photo, the sensitive personal remark. Keep: species, breed, age, sex, clinical findings, plan. Discuss: is the pet’s name an identifier? (Yes, combined with breed and area.)</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="privacy-with-consumer-tools" class="slide level2">
+<h2>Privacy with consumer tools</h2>
+<p>Owner and client data are personal data under Thailand’s <strong>PDPA</strong></p>
+<ul>
+<li>Keep identifiable records out entirely</li>
+<li>De-identify before pasting</li>
+<li>Turn off chat history and model-training settings</li>
+<li>Sensitive data → open-weight model run locally (e.g.&nbsp;Ollama)</li>
+</ul>
+</section>
+<section id="accountability-and-regulation" class="slide level2">
+<h2>Accountability and regulation</h2>
+<ul>
+<li>Little specific oversight of veterinary AI devices</li>
+<li>Professional duty under the Veterinary Council of Thailand still applies</li>
+<li><strong>The veterinarian is accountable, never the tool</strong></li>
+</ul>
+</section>
+<section id="ai-giarism-spectrum" class="slide level2">
+<h2>AI-giarism Spectrum <sup>1</sup></h2>
+<div style="font-size: 0.5em;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 20%">
+<col style="width: 51%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>AI Giarism Level</th>
+<th>AI activity</th>
+<th>User activity</th>
+<th>Acknowledgement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Generated Text</td>
+<td>N/A</td>
+<td>Only AI</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Paraphase others’ text</td>
+<td>N/A</td>
+<td>Only AI</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Generated Text</td>
+<td>Verify fact</td>
+<td>Only AI</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Generated Text</td>
+<td>verify fact, edit</td>
+<td>Only AI</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Generate text as idea</td>
+<td>Supplement idea, verify fact, edit</td>
+<td>Only AI</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Generate text as idea</td>
+<td>Supplement idea, verify fact, edit, writing addition text</td>
+<td>Only AI</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Generate text as idea</td>
+<td>Supplement idea, verify fact, edit, rewrite mostpart</td>
+<td>Only AI</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>improve writing</td>
+<td>Writing all content</td>
+<td>AI</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Comment on content</td>
+<td>Writing all content, revise</td>
+<td>AI</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Check grammar</td>
+<td>Writing all content, revise</td>
+<td>AI</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Use as search engine</td>
+<td>Writing all content using source</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>N/A</td>
+<td>Writing all content</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside><ol class="aside-footnotes"><li id="fn3"><p>10.1007/s10639-024-13151-7</p></li></ol></aside></section>
+<section id="quick-vote-should-clients-be-told-2-min" class="slide level2" data-background-color="#e4efee">
+<h2>Quick vote: should clients be told? (2 min)</h2>
+<p>“AI helped draft this discharge letter. A veterinarian checked it.”</p>
+<ul>
+<li><strong>Always</strong> tell the client</li>
+<li>Tell <strong>only if asked</strong></li>
+<li><strong>No need</strong> — the vet is responsible anyway</li>
+</ul>
+<p>Hands up, then one person from each side explains why</p>
+</section>
+<section id="scenario-debate-8-min" class="slide level2" data-background-color="#e4efee">
+<h2>Scenario debate (8 min)</h2>
+<p>Each table writes a three-line clinic policy:</p>
+<ol type="1">
+<li>An ambient scribe drafts SOAP notes during consultations</li>
+<li>A nurse uses a chatbot to calculate an emergency dose at night</li>
+<li>A farm client sends herd sensor data to an AI vendor for free analysis</li>
+<li>A researcher uploads unpublished study data to a free chatbot for analysis</li>
+</ol>
+</section></section>
+<section>
+<section id="wrap-up" class="title-slide slide level1 center">
+<h1>Wrap-up</h1>
+
+</section>
+<section id="your-next-step" class="slide level2" data-background-color="#e4efee">
+<h2>Your next step</h2>
+<p>Write down:</p>
+<ol type="1">
+<li>One task you will try with AI in the next two weeks</li>
+<li>One check you will apply to it</li>
+</ol>
+<p>Follow-up survey in 2 weeks</p>
+</section></section>
+<section id="use-ai-with-responsibility" class="title-slide slide level1 center">
+<h1>Use AI with responsibility</h1>
+
+</section>
+
+
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="_extensions/npslide/bcmquarto/assets/logo.png" class="slide-logo"></p>
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="slides_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="slides_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
