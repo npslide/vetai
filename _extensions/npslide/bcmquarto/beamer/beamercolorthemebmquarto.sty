@@ -1,0 +1,59 @@
+% Copyright 2007 by Till Tantau
+%
+% This file may be distributed and/or modified
+%
+% 1. under the LaTeX Project Public License and/or
+% 2. under the GNU Public License.
+%
+% See the file doc/licenses/LICENSE for more details.
+
+\ProvidesPackageRCS $Header: /cvsroot/latex-beamer/latex-beamer/themes/color/beamercolorthemebmquarto.sty,v 1.4 2007/01/28 20:48:24 tantau Exp $
+
+% BCM brand palette (brand-kit/brand.json - color_palette.primary)
+\definecolor{bmdarkslate}{RGB}{46,76,74}
+\definecolor{bmrussiangreen}{RGB}{93,138,105}
+\definecolor{bmgreensheen}{RGB}{125,181,152}
+\definecolor{bmlightteal}{RGB}{146,201,196}
+\definecolor{bmsnowvendredi}{RGB}{228,239,238}
+
+
+
+\mode<presentation>
+
+\setbeamercolor*{palette primary}{use=structure,fg=white,bg= bmdarkslate}
+\setbeamercolor*{palette secondary}{use=structure,fg=white,bg= bmrussiangreen}
+\setbeamercolor*{palette tertiary}{use=structure,fg=white,bg= bmgreensheen}
+\setbeamercolor*{palette quaternary}{fg=bmdarkslate,bg= bmlightteal}
+
+\setbeamercolor*{sidebar}{use=structure,bg= bmsnowvendredi}
+\setbeamercolor*{footer}{use=structure,bg= bmsnowvendredi,fg=bmdarkslate}
+
+\setbeamercolor*{palette sidebar primary}{use=structure,fg=structure.fg!10}
+\setbeamercolor*{palette sidebar secondary}{fg=white}
+\setbeamercolor*{palette sidebar tertiary}{use=structure,fg=structure.fg!50}
+\setbeamercolor*{palette sidebar quaternary}{fg=white}
+
+\setbeamercolor*{titlelike}{parent=palette primary}
+\setbeamercolor*{foot line}{parent=palette secondary}
+
+\setbeamercolor*{separation line}{}
+\setbeamercolor*{fine separation line}{}
+
+\setbeamercolor{itemize item}{fg=bmrussiangreen}
+\setbeamercolor{itemize subitem}{fg=bmrussiangreen}
+\setbeamercolor{itemize subsubitem}{fg=bmrussiangreen}
+\setbeamercolor{enumerate item}{fg=bmrussiangreen}
+\setbeamercolor{enumerate subitem}{fg=bmrussiangreen}
+\setbeamercolor{enumerate subsubitem}{fg=bmrussiangreen}
+\setbeamercolor{description item}{fg=bmrussiangreen}
+
+\setbeamertemplate{bibliography item}[text]
+\setbeamertemplate{frametitle continuation}[from second]
+\setbeamercolor{bibliography entry title}{fg=black}
+\setbeamercolor{bibliography entry author}{fg=black}
+\setbeamercolor*{bibliography entry location}{fg=black}
+\setbeamercolor*{bibliography entry note}{fg=black}
+
+
+\mode
+<all>

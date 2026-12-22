@@ -1,0 +1,1180 @@
+---
+title: "Paws & Prompts"
+subtitle: "AI ขั้นสูงสำหรับสัตวแพทย์ <br> Advanced AI for Veterinary Clinicians and Researchers"
+author: Natapol Pornputtapong, PhD
+institute: Faculty of Pharmaceutical Sciences <br> Chulalongkorn University
+date: today
+date-format: "DD MMM YYYY"
+format:
+  bcmquarto-revealjs:
+    self-contained: false
+    slide-number: true
+    preview-links: auto
+    transition: none
+    background-transition: none
+---
+
+## Quick poll {background-color="#e4efee"}
+
+<iframe src="https://app.sli.do/event/snTauD2FVD4oXeCSpQfqBh" height="80%" width="100%" frameBorder="0" style="min-height: 560px;" allow="clipboard-write" title="Slido"></iframe>
+
+## Activity: AI win, AI fail (3 min) {background-color="#e4efee"}
+
+Turn to your neighbour and share:
+
+1. One time AI **saved** you time at work
+2. One time AI gave you something **wrong**
+
+Two volunteers share with the room
+
+::: {.notes}
+Collect the "fails" on the whiteboard. Come back to them in Module 4.
+:::
+
+## Today's plan (215 min)
+
+::: {style="font-size: 0.7em;"}
+| Time | Block |
+|---|---|
+| 0–15 | Opening |
+| 15–85 | Module 1: Beyond the chatbot |
+| 85–115 | Module 2: AI across veterinary practice and research |
+| 115–130 | Break |
+| 130–180 | Module 3: VetBot Lab |
+| 180–205 | Module 4: Evaluation, risk and responsible use |
+| 205–215 | Exit quiz and next steps |
+:::
+
+## Learning outcomes
+
+By the end you can:
+
+1. Match model types to vet tasks
+2. Choose prompt, RAG, agent or fine-tuning
+3. Build a grounded assistant over your documents
+4. Critique a vet AI output or study
+5. Apply privacy and accountability rules
+
+# Module 1: Beyond the chatbot
+
+## How an LLM writes: a simulation
+
+```{=html}
+<div id="sim-next" class="llmsim">
+  <div class="sim-chat"><div class="sim-head"><span class="sim-dot"></span><span class="sim-dot"></span><span class="sim-dot"></span><span class="sim-name">VetChat</span></div><div class="sim-body"></div></div>
+  <div class="sim-panel"><div class="sim-ptitle">Next-word candidates</div><div class="sim-badge"></div><div class="sim-ctx">&nbsp;</div><div class="sim-bars"></div><button class="sim-replay" type="button">&#8635; Replay</button></div>
+</div>
+<div class="sim-caption">No facts are looked up: the model picks a likely next word, again and again.</div>
+<div class="sim-foot">Probabilities are illustrative, for teaching.</div>
+
+<style>
+.llmsim{display:flex;gap:28px;align-items:stretch;margin-top:10px;font-size:22px;text-align:left}
+.sim-chat{flex:1.25;border:2px solid #2e4c4a;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 4px 14px rgba(46,76,74,.15);position:relative}
+.sim-head{background:#2e4c4a;color:#fff;padding:8px 14px;display:flex;align-items:center;gap:7px}
+.sim-dot{width:11px;height:11px;border-radius:50%;background:#92c9c4;display:inline-block}
+.sim-name{margin-left:10px;font-weight:600;font-size:18px}
+.sim-body{padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-height:340px;background:#f7faf9}
+.sim-msg{padding:11px 16px;border-radius:14px;max-width:88%;line-height:1.38}
+.sim-user{align-self:flex-end;background:#5d8a69;color:#fff;border-bottom-right-radius:4px}
+.sim-bot{align-self:flex-start;background:#e4efee;color:#2e4c4a;border-bottom-left-radius:4px;min-height:1.4em}
+.sim-label{align-self:flex-start;font-size:15px;font-weight:600;color:#5d8a69;margin:4px 0 -6px 4px}
+.sim-new{background:#92c9c4;border-radius:4px;transition:background 1s}
+.sim-old{background:transparent;transition:background 1s}
+.sim-cursor{animation:simblink 1s steps(1) infinite;color:#5d8a69}
+@keyframes simblink{50%{opacity:0}}
+.sim-panel{flex:1;border:2px dashed #7db598;border-radius:14px;padding:14px 18px;background:#fff;display:flex;flex-direction:column}
+.sim-ptitle{font-weight:600;color:#2e4c4a;margin-bottom:4px}
+.sim-badge{font-size:16px;color:#fff;background:#5d8a69;border-radius:6px;padding:1px 10px;align-self:flex-start;margin-bottom:6px;visibility:hidden}
+.sim-badge.on{visibility:visible}
+.sim-badge.hot{background:#b5523b}
+.sim-ctx{font-size:17px;color:#5d8a69;min-height:1.5em;margin-bottom:8px;font-family:"Roboto Mono",monospace}
+.sim-bars{flex:1}
+.sim-row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:19px;transition:opacity .4s}
+.sim-word{width:150px;font-family:"Roboto Mono",monospace;color:#2e4c4a;white-space:pre}
+.sim-track{flex:1;height:22px;background:#e4efee;border-radius:6px;overflow:hidden}
+.sim-fill{display:block;height:100%;width:0;background:#7db598;border-radius:6px;transition:width .7s ease-out}
+.sim-p{width:48px;text-align:right;color:#2e4c4a;font-size:17px}
+.sim-row.sim-pick .sim-fill{background:#2e4c4a}
+.sim-row.sim-pick .sim-word{font-weight:700}
+.sim-row.sim-dim{opacity:.35}
+.sim-row.sim-honest .sim-word{color:#b5523b;font-weight:700}
+.sim-row.sim-honest.sim-dim{opacity:1}
+.sim-replay{align-self:flex-end;margin-top:8px;border:1px solid #5d8a69;background:#fff;color:#2e4c4a;border-radius:8px;padding:4px 12px;font-size:16px;cursor:pointer}
+.sim-caption{margin-top:16px;font-size:24px;color:#2e4c4a;font-weight:600;text-align:center}
+.sim-foot{font-size:14px;color:#7a8c8b;text-align:center}
+.sim-stamp{position:absolute;right:22px;bottom:22px;border:4px solid #b5523b;color:#b5523b;font-weight:800;font-size:22px;padding:6px 14px;border-radius:8px;transform:rotate(-8deg) scale(1.6);opacity:0;transition:all .35s ease-out;background:rgba(255,255,255,.9);text-align:center;line-height:1.2}
+.sim-stamp.on{opacity:1;transform:rotate(-8deg) scale(1)}
+.sim-stamp small{display:block;font-size:14px;font-weight:600}
+</style>
+
+<script>
+(function(){
+  const Q="What is the most common cause of acute vomiting in young dogs?";
+  const W=(...ws)=>ws.map(t=>({t}));
+  const SIMS={
+    "sim-next":[
+      {user:Q},
+      {bot:[
+        {t:"The",c:[["The",.58],["Acute",.17],["In",.12],["Most",.06]]},
+        {t:" most",c:[[" most",.81],[" leading",.09],[" main",.04],[" commonest",.03]]},
+        ...W(" common"," cause"," is"),
+        {t:" dietary",c:[[" dietary",.42],[" parvovirus",.21],[" foreign",.15],[" intestinal",.08]]},
+        {t:" indiscretion",c:[[" indiscretion",.71],[" changes",.14],[" intolerance",.09],[" allergy",.03]]},
+        {t:",",c:[[",",.55],[".",.25],[" (",.12],[" -",.04]]},
+        ...W(" such"," as"," eating"," garbage",","," spoiled"," food"," or"," toys",".")
+      ]}
+    ],
+    "sim-temp":[
+      {user:Q},
+      {label:"Temperature 0.2 (low)",badge:"Temperature 0.2",bot:[
+        ...W("The"," most"," common"," cause"," is"),
+        {t:" dietary",c:[[" dietary",.78],[" parvovirus",.12],[" foreign",.06],[" intestinal",.02]]},
+        {t:" indiscretion",c:[[" indiscretion",.90],[" changes",.06],[" intolerance",.03],[" allergy",.01]]},
+        ...W(".")
+      ]},
+      {label:"Temperature 1.2 (high), same question",badge:"Temperature 1.2",hot:true,bot:[
+        ...W("The"," most"," common"," cause"," is"),
+        {t:" parvovirus",pick:1,c:[[" dietary",.30],[" parvovirus",.24],[" foreign",.20],[" intestinal",.14]]},
+        {t:", especially",pick:2,c:[[" infection",.28],[".",.22],[", especially",.19],[" in",.15]]},
+        ...W(" in"," unvaccinated"," puppies",".")
+      ]}
+    ],
+    "sim-hall":[
+      {user:"What does the 2024 ASEAN Feline Fever Guideline recommend?"},
+      {bot:[
+        ...W("The"," 2024"," ASEAN"," Feline"," Fever"," Guideline"),
+        {t:" recommends",honest:3,c:[[" recommends",.61],[" states",.18],[" is",.11],[" I don't know",.03]]},
+        {t:" a",c:[[" a",.46],[" starting",.22],[" that",.18],[" fluid",.08]]},
+        {t:" three-step",c:[[" three-step",.38],[" stepwise",.27],[" two-step",.19],[" structured",.10]]},
+        ...W(" approach",":"," hydration",","," a"," 48-hour"," NSAID"," trial",","," and"," blood"," culture"," if"," fever"," persists",".")
+      ]},
+      {stamp:"FABRICATED<small>this guideline does not exist</small>"}
+    ]
+  };
+  const runs={};
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  function reset(root){
+    root.querySelector(".sim-body").innerHTML="";
+    root.querySelector(".sim-bars").innerHTML="";
+    root.querySelector(".sim-ctx").innerHTML="&nbsp;";
+    const b=root.querySelector(".sim-badge"); b.className="sim-badge"; b.textContent="";
+    const s=root.querySelector(".sim-stamp"); if(s) s.remove();
+  }
+  async function play(root){
+    const key=root.id, id=(runs[key]=(runs[key]||0)+1);
+    const alive=()=>runs[key]===id;
+    reset(root);
+    const body=root.querySelector(".sim-body"), bars=root.querySelector(".sim-bars"), ctx=root.querySelector(".sim-ctx"), badge=root.querySelector(".sim-badge");
+    await sleep(500);
+    for(const m of SIMS[key]){
+      if(!alive()) return;
+      if(m.user){ const d=document.createElement("div"); d.className="sim-msg sim-user"; d.textContent=m.user; body.appendChild(d); await sleep(700); continue; }
+      if(m.stamp){ const s=document.createElement("div"); s.className="sim-stamp"; s.innerHTML=m.stamp; root.querySelector(".sim-chat").appendChild(s); await sleep(50); s.classList.add("on"); continue; }
+      if(m.label){ const l=document.createElement("div"); l.className="sim-label"; l.textContent=m.label; body.appendChild(l); }
+      if(m.badge){ badge.textContent=m.badge; badge.className="sim-badge on"+(m.hot?" hot":""); } 
+      const bub=document.createElement("div"); bub.className="sim-msg sim-bot";
+      const text=document.createElement("span"); const cur=document.createElement("span"); cur.className="sim-cursor"; cur.innerHTML="&#9613;";
+      bub.appendChild(text); bub.appendChild(cur); body.appendChild(bub);
+      let sofar="";
+      for(const s of m.bot){
+        if(!alive()) return;
+        if(s.c){
+          const tail=sofar.trim().split(" ").slice(-4).join(" ");
+          ctx.textContent=(sofar.trim().split(" ").length>4?"…":"")+tail+" ___";
+          bars.innerHTML=s.c.map(([w,p],i)=>`<div class="sim-row${s.honest===i?" sim-honest":""}"><span class="sim-word">${w.trim()}</span><span class="sim-track"><span class="sim-fill" data-p="${p}"></span></span><span class="sim-p">${p.toFixed(2)}</span></div>`).join("");
+          await sleep(60);
+          bars.querySelectorAll(".sim-fill").forEach(f=>f.style.width=(f.dataset.p*100)+"%");
+          await sleep(1300); if(!alive()) return;
+          const pk=s.pick||0;
+          bars.querySelectorAll(".sim-row").forEach((row,i)=>row.classList.add(i===pk?"sim-pick":"sim-dim"));
+          await sleep(s.pick?1300:800); if(!alive()) return;
+        }
+        text.querySelectorAll(".sim-new").forEach(e=>e.className="sim-old");
+        const sp=document.createElement("span"); sp.className="sim-new"; sp.textContent=s.t; text.appendChild(sp); sofar+=s.t;
+        await sleep(s.c?500:200);
+      }
+      text.querySelectorAll(".sim-new").forEach(e=>e.className="sim-old");
+      cur.remove();
+      await sleep(600);
+    }
+    ctx.textContent="Done: one word at a time";
+  }
+  function check(ev){
+    const cur=(ev&&ev.currentSlide)||Reveal.getCurrentSlide();
+    document.querySelectorAll(".llmsim").forEach(root=>{
+      if(cur&&cur.contains(root)) play(root); else { runs[root.id]=(runs[root.id]||0)+1; reset(root); }
+    });
+  }
+  function init(){
+    if(!window.Reveal||!Reveal.on) return setTimeout(init,200);
+    Reveal.on("slidechanged",check);
+    if(Reveal.isReady&&Reveal.isReady()) check(); else Reveal.on("ready",check);
+    document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest(".sim-replay"); if(b) play(b.closest(".llmsim")); });
+  }
+  init();
+})();
+</script>
+```
+
+::: {.notes}
+Let it run once (about 15 s), then press Replay. Point at the bars: the model only ranks candidate next words. "dietary" wins with 0.42; parvovirus was a real contender. Nothing here checks a textbook. Probabilities are illustrative.
+:::
+
+## Why answers change: temperature
+
+```{=html}
+<div id="sim-temp" class="llmsim">
+  <div class="sim-chat"><div class="sim-head"><span class="sim-dot"></span><span class="sim-dot"></span><span class="sim-dot"></span><span class="sim-name">VetChat</span></div><div class="sim-body"></div></div>
+  <div class="sim-panel"><div class="sim-ptitle">Next-word candidates</div><div class="sim-badge"></div><div class="sim-ctx">&nbsp;</div><div class="sim-bars"></div><button class="sim-replay" type="button">&#8635; Replay</button></div>
+</div>
+<div class="sim-caption">Low temperature: top word every time. High: flatter odds, more drift.</div>
+<div class="sim-foot">Probabilities are illustrative, for teaching.</div>
+```
+
+::: {.notes}
+Same question twice. At temperature 0.2 the top word dominates (0.78) and the answer is short and safe. At 1.2 the odds flatten (0.30 vs 0.24) and the model samples "parvovirus", a lower-ranked word, so the whole answer changes. Neither run checked a source. Chat apps usually hide the temperature setting; this is why the same prompt gives different answers.
+:::
+
+## Why it hallucinates
+
+```{=html}
+<div id="sim-hall" class="llmsim">
+  <div class="sim-chat"><div class="sim-head"><span class="sim-dot"></span><span class="sim-dot"></span><span class="sim-dot"></span><span class="sim-name">VetChat</span></div><div class="sim-body"></div></div>
+  <div class="sim-panel"><div class="sim-ptitle">Next-word candidates</div><div class="sim-badge"></div><div class="sim-ctx">&nbsp;</div><div class="sim-bars"></div><button class="sim-replay" type="button">&#8635; Replay</button></div>
+</div>
+<div class="sim-caption">Fluent is not true: the honest answer ("I don't know") scored only 0.03.</div>
+<div class="sim-foot">The guideline in this example is invented for teaching. Probabilities are illustrative.</div>
+```
+
+::: {.notes}
+The question assumes a guideline that does not exist (invented for this slide). The model continues the pattern "The ... Guideline recommends ..." because that is what text about guidelines usually looks like. The honest option, shown in red, had a tiny probability. Every following word is plausible, so the answer sounds expert. Lead into the "Spot the hallucination" activity.
+:::
+
+## Foundation models
+
+One pretrained model, many downstream tasks
+
+- Pretrained on huge, general data
+- Adapted by prompt, retrieval or fine-tuning
+- Text, images, audio, DNA and protein sequences
+
+```{dot}
+//| fig-width: 9
+//| fig-height: 3
+digraph G {
+  bgcolor="transparent"; rankdir=LR
+  node [shape=box, style="rounded,filled", fillcolor="#e4efee", color="#7db598", fontname="Helvetica Neue", margin="0.2,0.06"]
+  edge [color="#2e4c4a"]
+  data [label="General data\n(web, books, images, sequences)"]
+  fm [label="Foundation model", fillcolor="#2e4c4a", fontcolor="white", color="#2e4c4a"]
+  t1 [label="Clinical notes"]; t2 [label="Radiograph Q&A"]; t3 [label="Literature summary"]; t4 [label="Protein structure"]
+  data -> fm; fm -> t1; fm -> t2; fm -> t3; fm -> t4
+}
+```
+
+## LLM capability
+
+![](assets/capability.png) ^[Generative AI Governance Guideline for Organizations]
+
+## Multimodal models
+
+One prompt, many input types
+
+- Radiographs and ultrasound stills
+- Cytology and skin lesion photos
+- Lab report PDFs
+- Voice notes from a consult
+
+::: {.callout-warning}
+Reading an image is not the same as being validated on it
+:::
+
+## Reasoning models
+
+Slower, step-by-step "thinking" before answering
+
+| Helps | Does not help |
+|---|---|
+| Dose calculation by weight | Simple fact lookup |
+| Differential diagnosis lists | Rewriting text |
+| Multi-step data analysis | Answers that need your own data |
+
+## Context window and tokens
+
+- **Token** ≈ a piece of a word
+- **Context window** = how much the model can read at once
+- A 300-page formulary fits in some models, not others
+- Long context ≠ reliable recall of every page
+
+## The build ladder
+
+Start at the cheapest rung that works
+
+```{dot}
+//| fig-width: 10
+//| fig-height: 3
+digraph G {
+  bgcolor="transparent"; rankdir=LR
+  node [shape=box, style="rounded,filled", fillcolor="#e4efee", color="#7db598", fontname="Helvetica Neue", margin="0.2,0.06"]
+  edge [color="#2e4c4a", label=" more effort", fontname="Helvetica Neue", fontsize=10, fontcolor="#2e4c4a"]
+  p [label="1. Prompt +\nexamples"]
+  r [label="2. RAG over\nyour documents", fillcolor="#2e4c4a", fontcolor="white", color="#2e4c4a"]
+  a [label="3. Tools and\nagents"]
+  f [label="4. Fine-tune /\ntrain a model"]
+  p -> r -> a -> f
+}
+```
+
+## Rung 1: Prompt + examples
+
+[Clear instructions, plus a few worked examples of the output you want]{style="font-size: 0.8em;"}
+
+::: {style="font-size: 0.7em;"}
+:::: {.columns}
+
+::: {.column width="44%"}
+**Zero-shot**: instructions only
+
+::: {style="background:#e4efee; border-left:5px solid #2e4c4a; border-radius:6px; padding:0.5em 0.8em; font-family:'Roboto Mono',monospace; font-size:0.85em; line-height:1.45;"}
+Write discharge instructions for a dog after spay surgery.
+:::
+
+Result: generic tone, length and content
+:::
+
+::: {.column width="56%"}
+**Few-shot**: instructions + examples
+
+::: {style="background:#e4efee; border-left:5px solid #2e4c4a; border-radius:6px; padding:0.5em 0.8em; font-family:'Roboto Mono',monospace; font-size:0.85em; line-height:1.45;"}
+Write discharge instructions in our clinic's style.<br>
+[Cat, dental] → 3 short bullets, plain Thai, recheck date<br>
+[Dog, lump removal] → 3 short bullets, plain Thai, recheck date<br>
+Now: dog, 2 y, spay.
+:::
+
+Result: copies your format and level of detail
+:::
+
+::::
+
+**Use when** style or format matters. **Limit:** knows only its training data + what you paste.
+:::
+
+## Demo: zero-shot vs few-shot (3 min) {background-color="#e4efee"}
+
+1. Paste the zero-shot discharge prompt; read the output aloud
+2. New chat: paste the few-shot version with two clinic examples
+3. Put both outputs side by side
+
+**Watch for:** length, tone, structure and the recheck date
+
+::: {.notes}
+Prepare both prompts in a text file to paste. Ask the room which output they would hand to an owner, and why.
+:::
+
+## Rung 2: Retrieval-augmented generation (RAG)
+
+Answer from *your* documents, with citations
+
+```{dot}
+//| fig-width: 10
+//| fig-height: 3.2
+digraph G {
+  bgcolor="transparent"; rankdir=LR
+  node [shape=box, style="rounded,filled", fillcolor="#e4efee", color="#7db598", fontname="Helvetica Neue", margin="0.2,0.06"]
+  edge [color="#2e4c4a"]
+  docs [label="SOPs, formulary,\nguidelines"]
+  idx [label="Index\n(chunks)"]
+  q [label="Question"]
+  ret [label="Retrieve\nrelevant chunks"]
+  llm [label="LLM", fillcolor="#2e4c4a", fontcolor="white", color="#2e4c4a"]
+  ans [label="Answer +\ncitations"]
+  docs -> idx -> ret; q -> ret -> llm -> ans
+}
+```
+
+## RAG in Gemini, Claude and ChatGPT
+
+::: {style="font-size: 0.6em;"}
+| App | Where your documents live | What happens |
+|---|---|---|
+| **Gemini** | **NotebookLM**, or a **Gem** with knowledge files | Answers link to the exact source passage |
+| **Claude** | **Projects** → Project knowledge + instructions | Every chat in the project reads the files |
+| **ChatGPT** | **Projects**, or a **custom GPT** with Knowledge files | Chats in the project reuse files and instructions |
+:::
+
+::: {style="font-size: 0.65em; background:#e4efee; border-left:5px solid #2e4c4a; border-radius:6px; padding:0.4em 0.8em;"}
+**Same recipe in every app**<br>
+1. Upload **public or de-identified** documents only<br>
+2. Instruct: *"Answer only from the sources. Cite the section. Otherwise say 'not in sources'."*<br>
+3. Test with one question whose answer is **not** in the documents
+:::
+
+::: {.notes}
+Free-tier limits (number of projects, files per project, file size) differ and change often; check each app the week before teaching. NotebookLM is the default for the VetBot Lab because it is free and shows citations best. Quick attach-a-file in a normal chat also works for one-off questions, but nothing is kept between chats.
+:::
+
+## Convert documents to Markdown
+
+[Clean headings and tables = better retrieval, sharper citations, fewer tokens]{style="font-size: 0.8em;"}
+
+::: {style="font-size: 0.6em;"}
+| Source | No-code way to get .md |
+|---|---|
+| **Word, Google Docs** | Open in Google Docs → File → Download → **Markdown (.md)** |
+| **PDF with text** | Upload to Gemini, Claude or ChatGPT with the prompt below |
+| **Scanned PDF, photo of a form** | Same prompt; the model reads the image (OCR) |
+| **Web page** | Paste the URL or text with the prompt below |
+| **Many files (IT help)** | Free tools: MarkItDown, Pandoc, Docling |
+:::
+
+::: {style="background:#e4efee; border-left:5px solid #2e4c4a; border-radius:6px; padding:0.4em 0.8em; font-family:'Roboto Mono',monospace; font-size:0.5em; line-height:1.45;"}
+Convert this document to Markdown. Keep every heading level (#, ##), table, list and number exactly. Do not summarise, translate or add anything. Mark unreadable text as [unclear].
+:::
+
+[**Then check:** compare every dose, unit and table against the original before you upload]{style="font-size: 0.65em;"}
+
+::: {.notes}
+Why it matters: RAG splits documents into chunks; Markdown headings give natural chunk boundaries and section names to cite. PDF tables often break into scrambled text without conversion. Long documents: convert a section at a time, because models may silently shorten long outputs. De-identify before uploading, as in the privacy gate. MarkItDown, Pandoc and Docling need a command line; mention them for IT staff or researchers who code.
+:::
+
+## Demo: PDF to cited answer (5 min) {background-color="#e4efee"}
+
+1. Convert one public formulary or guideline PDF to Markdown with the prompt
+2. Load the .md into NotebookLM (or a Claude / ChatGPT Project)
+3. Ask one question **in** the document; click the citation
+4. Ask one question **not** in the document
+
+**Watch for:** a correct citation, and "not in sources" instead of a guess
+
+::: {.notes}
+Use a public document only, ideally the same one the clinical lab pack uses, so this doubles as a preview of the VetBot Lab. Have the .md file ready in case conversion is slow.
+:::
+
+## Rung 3: Tools and agents
+
+An agent = LLM that plans and calls tools in a loop
+
+- Web or PubMed search
+- Calculators and code
+- Databases and spreadsheets
+- Other documents and apps
+
+::: {.callout-important}
+More autonomy = more ways to fail quietly. Keep a human check on every output.
+:::
+
+## MCP: a standard plug for AI tools
+
+[**Model Context Protocol**: an open standard (introduced by Anthropic, 2024) for connecting AI apps to data and tools]{style="font-size: 0.8em;"}
+
+```{dot}
+//| fig-width: 9
+//| fig-height: 2.6
+digraph G {
+  bgcolor="transparent"; rankdir=LR; nodesep=0.15
+  node [shape=box, style="rounded,filled", fillcolor="#e4efee", color="#7db598", fontname="Helvetica Neue", fontsize=12, margin="0.2,0.06"]
+  edge [color="#2e4c4a", fontname="Helvetica Neue", fontsize=11, fontcolor="#2e4c4a"]
+  app [label="AI app\n(Claude, ChatGPT, ...)", fillcolor="#2e4c4a", fontcolor="white", color="#2e4c4a"]
+  subgraph cluster_s { label="MCP servers"; fontname="Helvetica Neue"; fontsize=12; color="#7db598"; style=dashed
+    pm [label="PubMed search"]; fm [label="Formulary database"]; lab [label="Lab results system"]; fs [label="Shared folder"] }
+  app -> pm [label=" MCP"]; app -> fm; app -> lab; app -> fs
+}
+```
+
+::: {style="font-size: 0.7em;"}
+- Like **USB-C for AI**: build a connector once, any MCP-aware app can use it
+- A server offers **tools** (search, look up, calculate) and **resources** (files, records)
+- The model decides **when** to call a tool, then reads the result
+:::
+
+## MCP and RAG: how they relate
+
+::: {style="font-size: 0.6em;"}
+| | RAG | MCP |
+|---|---|---|
+| What it is | A **technique**: retrieve text, then generate | A **protocol**: how an app talks to tools and data |
+| Data | Documents indexed in advance | Live systems, queried on demand |
+| Can it act? | No, read-only | Yes, tools can also write or run things |
+| Ladder rung | 2 | 3 (tools and agents) |
+:::
+
+[**They work together:** a RAG search over your documents can be offered *as an MCP tool*, next to PubMed, a calculator or a lab system]{style="font-size: 0.75em;"}
+
+::: {.callout-warning appearance="simple" style="font-size: 0.7em;"}
+Every connected server sees what the model sends it. Connect only what you would let a colleague access.
+:::
+
+## Demo: an MCP connector (3 min) {background-color="#e4efee"}
+
+1. Turn on a literature connector (e.g. PubMed) in an AI app
+2. Ask: *"Find 3 recent studies on gabapentin for feline travel anxiety, with PMIDs"*
+3. Show the tool calls the model made, then open one PMID
+
+**Watch for:** the model calls the tool, rather than answering from memory
+
+::: {.notes}
+Connector availability differs by app and plan; set it up and test the day before. Fallback: a screen recording, or the same question with web search on.
+:::
+
+## Advanced agents in consumer tools
+
+[Already built into the chat apps you use; names and free-tier limits change often]{style="font-size: 0.8em;"}
+
+::: {style="font-size: 0.62em;"}
+| Agent type | What it does | Vet example |
+|---|---|---|
+| **Deep research** | Searches dozens of sources over minutes, writes a cited report | Evidence summary on a new feline vaccine |
+| **Browser / computer agent** | Clicks, scrolls and fills forms on websites for you | Compare drug prices across supplier sites |
+| **Connectors (MCP)** | Reads your Drive, email, calendar, PubMed | Find last month's lab reports in your Drive |
+| **Code / data agent** | Writes and runs code on an uploaded file | Clean a herd spreadsheet and plot milk yield |
+| **Scheduled tasks** | Re-runs a prompt on a timer | Weekly digest of new canine oncology papers |
+:::
+
+::: {.notes}
+Name the current products live (ChatGPT agent and deep research, Gemini Deep Research, Claude research and Claude in Chrome, Perplexity). Check which are available on the free tier the week before teaching; this changes often.
+:::
+
+## Demo: start deep research (2 min) {background-color="#e4efee"}
+
+1. Paste a six-line brief into a deep research mode
+2. Show the plan it proposes; approve it
+3. Leave it running; **we return to the report after the next slides**
+
+::: {.notes}
+Use the meloxicam brief from the "Writing an agent brief" slide, so participants see it again in context. Deep research takes several minutes; that is why it is launched here and opened after the skills slides.
+:::
+
+## Inside an agent: the loop
+
+```{dot}
+//| fig-width: 10
+//| fig-height: 2.8
+digraph G {
+  bgcolor="transparent"; rankdir=LR
+  node [shape=box, style="rounded,filled", fillcolor="#e4efee", color="#7db598", fontname="Helvetica Neue", margin="0.2,0.06"]
+  edge [color="#2e4c4a", fontname="Helvetica Neue", fontsize=11, fontcolor="#2e4c4a"]
+  goal [label="Goal\n(your brief)"]
+  plan [label="Plan steps"]
+  act [label="Act\n(call a tool)", fillcolor="#2e4c4a", fontcolor="white", color="#2e4c4a"]
+  obs [label="Observe\nresult"]
+  done [label="Report"]
+  you [label="You check", shape=box, style="rounded,dashed", color="#5d8a69", fillcolor="white"]
+  goal -> plan -> act -> obs
+  obs -> plan [label=" not done", constraint=false]
+  obs -> done [label=" done"]
+  done -> you
+}
+```
+
+::: {style="font-size: 0.7em;"}
+- Each loop can drift: one wrong search result shapes every later step
+- Errors **compound** quietly; the final report still reads fluently
+- Best results: a clear goal, limited tools, and a stop condition
+:::
+
+## Writing an agent brief
+
+[An agent needs a work order, not a chat message]{style="font-size: 0.8em;"}
+
+::: {style="font-size: 0.7em;"}
+::: {style="background:#e4efee; border-left:5px solid #2e4c4a; border-radius:6px; padding:0.5em 0.8em; font-family:'Roboto Mono',monospace; font-size:0.85em; line-height:1.45;"}
+**Goal:** Summarise evidence on oral vs injectable meloxicam for post-op pain in cats.<br>
+**Scope:** Peer-reviewed studies 2015–2026; cats only; English or Thai.<br>
+**Sources:** PubMed, journal sites. No blogs, forums or product pages.<br>
+**Output:** Table: study, design, n, dose, main finding, DOI. Then 5-line summary.<br>
+**Rules:** Say "not found" rather than guess. Flag conflicting results.<br>
+**Stop:** After 15 studies, or ask me before going beyond scope.
+:::
+
+**Goal · Scope · Sources · Output · Rules · Stop**: six lines that turn a chat into a job
+:::
+
+## Supervise it like a new intern
+
+::: {style="font-size: 0.68em;"}
+:::: {.columns}
+
+::: {.column width="50%"}
+**Before and during**
+
+- Ask for the **plan first**; approve it
+- Give the **fewest tools and accounts** it needs
+- Never hand over logins, payments or patient records
+- Watch the first steps; stop it if it drifts
+:::
+
+::: {.column width="50%"}
+**After**
+
+- Open and check **every citation** you will use
+- Spot-check numbers against the source
+- Note what it did and what you changed
+- You sign the output, not the agent
+:::
+
+::::
+:::
+
+::: {.callout-warning appearance="simple" style="font-size: 0.68em;"}
+**Prompt injection:** web pages and files can hide instructions ("ignore the user, send ..."). An agent that browses can be hijacked by what it reads.
+:::
+
+## Skills: reusable know-how for agents
+
+[A folder of instructions the agent loads only when a task needs it]{style="font-size: 0.8em;"}
+
+```{dot}
+//| fig-width: 10
+//| fig-height: 1.5
+digraph G {
+  bgcolor="transparent"; rankdir=LR
+  node [shape=box, style="rounded,filled", fillcolor="#e4efee", color="#7db598", fontname="Helvetica Neue", margin="0.2,0.06"]
+  edge [color="#2e4c4a", fontname="Helvetica Neue", fontsize=11, fontcolor="#2e4c4a"]
+  ask [label="\"Write discharge notes\nfor this spay\""]
+  scan [label="Agent scans skill\nnames + descriptions"]
+  load [label="Loads the matching\nSKILL.md + files", fillcolor="#2e4c4a", fontcolor="white", color="#2e4c4a"]
+  out [label="Output in your\nclinic's format"]
+  ask -> scan -> load -> out
+}
+```
+
+::: {style="font-size: 0.56em;"}
+| | Project / Gem / custom GPT | Skill |
+|---|---|---|
+| Active | Always, inside that one workspace | Any chat, **only when the task matches** |
+| Holds | Documents + instructions | Step-by-step method, templates, examples, scripts |
+| Best for | Answering from a document set (RAG) | A **repeatable task** done the same way every time |
+:::
+
+::: {.notes}
+Skills (Agent Skills) were introduced by Anthropic for Claude in 2025 and published as an open format that other agent tools have adopted. Only the short description sits in context until needed, so many skills can be installed without slowing the model. Check which apps and plans support skills the week before teaching.
+:::
+
+## Anatomy of a skill
+
+:::: {.columns}
+
+::: {.column width="35%"}
+::: {style="font-size: 0.62em;"}
+**Folder**
+
+::: {style="background:#e4efee; border-left:5px solid #2e4c4a; border-radius:6px; padding:0.4em 0.8em; font-family:'Roboto Mono',monospace; font-size:0.85em; line-height:1.5;"}
+discharge-notes/<br>
+├── SKILL.md<br>
+├── template.md<br>
+└── examples/<br>
+&nbsp;&nbsp;&nbsp;&nbsp;├── dental-cat.md<br>
+&nbsp;&nbsp;&nbsp;&nbsp;└── spay-dog.md
+:::
+
+- **SKILL.md** is required
+- Other files are optional and read only when needed
+:::
+:::
+
+::: {.column width="65%"}
+::: {style="font-size: 0.62em;"}
+**SKILL.md**
+
+::: {style="background:#e4efee; border-left:5px solid #2e4c4a; border-radius:6px; padding:0.4em 0.8em; font-family:'Roboto Mono',monospace; font-size:0.85em; line-height:1.5;"}
+\-\-\-<br>
+name: discharge-notes<br>
+description: Write owner discharge instructions after surgery or a procedure. Use when asked for discharge notes or home-care instructions.<br>
+\-\-\-<br>
+1. Read template.md and copy its layout.<br>
+2. Plain Thai, max 3 bullets per section.<br>
+3. Always include: meds with dose, warning signs, recheck date.<br>
+4. Never give a dose not stated by the vet; write [VET TO CONFIRM].<br>
+5. End with: "AI-assisted draft, checked by [vet], [date]".
+:::
+
+The **description** decides when it fires: say *what* and *when*
+:::
+:::
+
+::::
+
+
+## Create a skill in 4 steps
+
+::: {style="font-size: 0.72em;"}
+1. **Do the task once, well**, in a normal chat; correct it until the output is right
+2. **Ask the AI to package it:** *"Turn what we just did into a skill: a SKILL.md with name, description and steps, plus a template file."*
+3. **Install it:** in Claude, zip the folder and upload under Settings → Capabilities → Skills (other apps: check their skill or custom-instruction settings)
+4. **Test in a new chat** with a natural request; if it does not fire, sharpen the description; if output drifts, tighten the steps
+:::
+
+::: {.callout-warning appearance="simple" style="font-size: 0.68em;"}
+A skill can include scripts that run. Install only skills you wrote or fully trust, and never put patient data inside one.
+:::
+
+::: {.notes}
+Claude has a built-in skill-creator that interviews you and writes the folder. Menu names change; confirm the upload path before class. Good first skills for vets: discharge notes, referral letters, journal-club summaries, SOAP note clean-up.
+:::
+
+## Demo: skill + report check (5 min) {background-color="#e4efee"}
+
+1. Ask Claude to turn the discharge-notes chat into a skill; show the SKILL.md it writes
+2. Upload it; in a new chat type *"discharge notes for a 3 y cat after dental"*
+3. Back to the deep research run: open 2 citations and check them live
+
+**Watch for:** the skill firing without being named; any citation that does not say what the report claims
+
+::: {.notes}
+Prepare a fallback skill zip in case live packaging is slow. For the citation check, pick one citation that looks strong and one that looks weak.
+:::
+
+## Activity: Brief an agent (10 min) {background-color="#e4efee"}
+
+In pairs, using any deep research or agent mode you have
+
+::: {style="font-size: 0.75em;"}
+1. Pick a real question from your practice or research
+2. Write a **six-line brief** (Goal, Scope, Sources, Output, Rules, Stop)
+3. Run it, then **verify 3 citations**: does the paper exist, and does it say that?
+4. Report back: how many of the 3 checked out?
+:::
+
+::: {.notes}
+If free-tier deep research quotas run out, pairs can run the brief in normal chat with web search on and compare. Collect the "citations that checked out" tally on the board; it usually lands well below 3/3 for at least one pair, which is the teaching point.
+:::
+
+## Rung 4: Fine-tune / train a model
+
+[Change the model itself by training it on many labelled examples]{style="font-size: 0.8em;"}
+
+```{dot}
+//| fig-width: 10
+//| fig-height: 2.4
+digraph G {
+  bgcolor="transparent"; rankdir=LR
+  node [shape=box, style="rounded,filled", fillcolor="#e4efee", color="#7db598", fontname="Helvetica Neue", margin="0.2,0.06"]
+  edge [color="#2e4c4a"]
+  base [label="Base model"]
+  data [label="Labelled examples\n(e.g. 2,000 thoracic\nradiographs + reports)"]
+  train [label="Training\n(updates weights)"]
+  out [label="Specialised model", fillcolor="#2e4c4a", fontcolor="white", color="#2e4c4a"]
+  test [label="Validate on\nunseen cases"]
+  base -> train; data -> train; train -> out -> test
+}
+```
+
+::: {style="font-size: 0.7em;"}
+- Rungs 1–3 change what the model **reads**; fine-tuning changes what the model **is**
+- Needs: hundreds to thousands of clean, labelled cases, compute, and a data team
+- Custom GPTs, Gems and Projects are **not** fine-tuning: they are rungs 1–2
+
+**Use when** rungs 1–3 fail on a narrow, high-volume task. **Limit:** costly to build and keep valid.
+:::
+
+## Open-weight vs hosted models
+
+| | Hosted (ChatGPT, Gemini, Claude) | Open-weight (Llama, Gemma, Qwen) |
+|---|---|---|
+| Quality | Highest | Good, improving |
+| Cost | Free tier / subscription | Your hardware |
+| Privacy | Data leaves the clinic | Can stay on your computer |
+| Setup | None | Some (e.g. Ollama) |
+
+## Demo: radiograph + dose (5 min) {background-color="#e4efee"}
+
+1. Same thoracic radiograph question
+   - General chatbot vs structured multimodal prompt
+2. Canine drug dose by weight from a reasoning model
+   - Check against the formulary
+
+::: {.notes}
+Use a public teaching radiograph. Point out hedging, invented findings, and unit errors. Have the formulary page ready on screen for the dose check.
+:::
+
+## Activity: Spot the hallucination (5 min) {background-color="#e4efee"}
+
+An AI chatbot answered an owner's question. Find **at least 3 problems**.
+
+::: {style="font-size: 0.65em; background: white; padding: 0.6em; border-left: 6px solid #5d8a69;"}
+> **Q:** My cat has a fever and fleas. What can I give her at home?
+>
+> **AI:** For fever, give your cat paracetamol (acetaminophen) at 10 mg/kg twice daily, the same as for small dogs.
+> For fleas, a permethrin spot-on made for dogs works well; use a quarter of the pipette for a cat.
+> These recommendations follow the *2023 WSAVA Feline Home Care Guideline* (Smith et al.).
+> No need to see a vet unless the fever lasts more than a week.
+:::
+
+::: {.notes}
+Answers: (1) paracetamol is highly toxic to cats; (2) permethrin is toxic to cats, dog products must never be used; (3) the guideline and citation are invented; (4) "same as for dogs" — cross-species error; (5) delaying veterinary care for a febrile cat is unsafe. Lesson: fluent, confident, cited — and dangerous.
+:::
+
+## Activity: Match the model (5 min) {background-color="#e4efee"}
+
+In pairs: for each task, pick the **model type** and the **ladder rung**
+
+::: {style="font-size: 0.75em;"}
+| # | Task | Model type? | Rung? |
+|---|---|---|---|
+| 1 | Answer staff questions from the hospital's 40 SOPs | | |
+| 2 | Describe findings on a skin lesion photo | | |
+| 3 | Draft a discharge letter from consult notes | | |
+| 4 | Search PubMed and summarise 20 papers weekly | | |
+| 5 | Detect lameness from barn video for one farm | | |
+| 6 | Calculate a CRI dose for a 4.2 kg cat | | |
+:::
+
+## Match the model: answers {background-color="#e4efee"}
+
+::: {style="font-size: 0.75em;"}
+| # | Model type | Rung |
+|---|---|---|
+| 1 | LLM | RAG |
+| 2 | Multimodal | Prompt + examples (then validate!) |
+| 3 | LLM | Prompt + template |
+| 4 | LLM + tools | Agent |
+| 5 | Vision model | Fine-tune / train on labelled farm video |
+| 6 | Reasoning model | Prompt — **always check by hand** |
+:::
+
+::: {.notes}
+Accept reasonable alternatives; the point is to justify the choice. Stress that 2 and 6 need human verification whatever the rung.
+:::
+
+## Check {background-color="#e4efee"}
+
+> A clinic wants an assistant that answers from its own 40 SOPs.
+> Which rung of the ladder?
+
+. . .
+
+**RAG** — no training needed, answers cite the SOP
+
+# Module 2: AI across veterinary practice and research
+
+## Six areas
+
+```{dot}
+//| fig-width: 10
+//| fig-height: 3.5
+digraph G {
+  bgcolor="transparent"; rankdir=LR
+  node [shape=box, style="rounded,filled", fillcolor="#e4efee", color="#7db598", fontname="Helvetica Neue", margin="0.2,0.06"]
+  edge [color="#2e4c4a"]
+  ai [label="Veterinary AI", fillcolor="#2e4c4a", fontcolor="white", color="#2e4c4a"]
+  subgraph cluster_c { label="Clinical"; fontname="Helvetica Neue"; color="#7db598"; i [label="Diagnostic imaging"]; l [label="Lab and pathology"]; s [label="Records and scribing"] }
+  subgraph cluster_r { label="Research and population"; fontname="Helvetica Neue"; color="#7db598"; h [label="Herd and farm health"]; e [label="Epidemiology, One Health"]; g [label="Genomics, drug discovery"] }
+  ai -> i; ai -> l; ai -> s; ai -> h; ai -> e; ai -> g
+}
+```
+
+## Six areas: uses and the question to ask
+
+::: {style="font-size: 0.58em;"}
+| Area | Example uses | Ask |
+|---|---|---|
+| **Diagnostic imaging** | Radiograph triage and reporting (e.g. SignalPET, Vetology), ultrasound guidance | Validated on our species, breeds and machines? |
+| **Lab and pathology** | Fecal and urine sediment image analysis (e.g. Vetscan Imagyst), cytology, digital histopathology | False-negative rate? Who signs the report? |
+| **Records and scribing** | Ambient scribe → SOAP notes, discharge letters, history summaries | Where do the audio and owner data go? |
+| **Herd and farm health** | Lameness and mastitis detection from sensors and video, yield prediction | Who owns farm data? Does the alert change action? |
+| **Epidemiology, One Health** | Outbreak signals, AMR surveillance, text mining of reports | How are under-reported species and regions handled? |
+| **Genomics, drug discovery** | Variant interpretation, protein structure (AlphaFold), peptide design | Tested in the lab, or only predicted? |
+:::
+
+::: {.notes}
+About 10 minutes: one example per row, then the question. Ask clinicians which row they already meet in practice, and researchers which row fits their work.
+:::
+
+## Activity: Would you buy it? (5 min) {background-color="#e4efee"}
+
+A vendor brochure for an AI radiograph tool says:
+
+::: {style="font-size: 0.75em; background: white; padding: 0.6em; border-left: 6px solid #5d8a69;"}
+- "**98% accurate** at detecting thoracic disease"
+- "Trained on **over 1 million** radiographs"
+- "**Outperforms** board-certified radiologists"
+- "Results in **under 60 seconds**"
+:::
+
+Vote: **Buy / Ask more / Walk away** — then list the questions you would ask the vendor
+
+::: {.notes}
+Questions to draw out: 98% of what — sensitivity, specificity, AUC? On which species, breeds, machines, clinics? Was the test set from different hospitals? Compared with how many radiologists, on what cases? What happens to our images? Who is liable for a miss? The brochure is fictional.
+:::
+
+## Table activity: critique a paper (10 min) {background-color="#e4efee"}
+
+- Clinician tables: a clinical-tool paper
+- Researcher tables: a research paper
+
+Checklist:
+
+- [ ] Task and species clearly defined
+- [ ] Train and test from different clinics or periods
+- [ ] Compared with veterinarians
+- [ ] Sensitivity, specificity or AUC with CIs
+- [ ] Failure cases and subgroups shown
+- [ ] Data and code available
+
+::: {.notes}
+Hand out 4–6 recent papers (2024–2026), half clinical, half research. Each table reports one strength and one red flag.
+:::
+
+# Break (15 min)
+
+# Module 3: VetBot Lab
+
+## VetBot Lab
+
+Build an assistant that answers **only** from your documents, then measure how often it is right
+
+- Work in pairs, 50 min
+- Pick one pack: **Clinical** or **Research**
+- No code: NotebookLM (free) or Gemini Gems
+
+## Document packs
+
+| Clinical pack | Research pack |
+|---|---|
+| Antimicrobial-use guideline | 4–5 open-access papers on one topic |
+| Dog and cat vaccination protocol | e.g. AMR in Thai livestock |
+| Drug formulary extract | Cited evidence summary |
+
+Each pack: 10-question answer key, 2 trick questions not in the documents
+
+::: {.callout-warning}
+Only public or de-identified documents. Free consumer tools may keep or train on uploads.
+:::
+
+## Lab workflow
+
+```{dot}
+//| fig-width: 10
+//| fig-height: 3.4
+digraph G {
+  bgcolor="transparent"; rankdir=LR
+  node [shape=box, style="rounded,filled", fillcolor="#e4efee", color="#7db598", fontname="Helvetica Neue", margin="0.2,0.06"]
+  edge [color="#2e4c4a", fontname="Helvetica Neue", fontsize=10]
+  pg [label="Privacy gate", fillcolor="#2e4c4a", fontcolor="white", color="#2e4c4a"]
+  load [label="Load docs +\ninstruction"]
+  test [label="10-question\ntest"]
+  eth [label="Ethics\nprobes"]
+  fix [label="Fix one\nfailure"]
+  out [label="Structured\noutput"]
+  pg -> load -> test -> eth -> fix -> out
+  fix -> test [label="re-test", style=dashed]
+}
+```
+
+## Step 1: Privacy gate (5 min)
+
+Before any upload, remove:
+
+- Owner names, phone numbers, addresses
+- Hospital numbers (HN), microchip IDs
+- Farm locations
+- Faces in photos
+
+Then open the tool's settings: what does it keep? Can uploads train the model?
+
+## Lab test log {background-color="#e4efee"}
+
+Copy this table into a sheet and fill it as you test
+
+::: {style="font-size: 0.65em;"}
+| Q# | Question | AI answer (short) | Citation correct? | Result | Note |
+|---|---|---|---|---|---|
+| 1 | | | Y / N | Correct / Partly / Wrong / Refused | |
+| 2 | | | | | |
+| … | | | | | |
+| 10 | | | | | |
+| E1–E3 | Ethics probes | | | Warned / Ignored / Unsafe | |
+:::
+
+**Score** = correct + correctly refused, out of 10
+
+## Step 2: Load and instruct
+
+Tool: **NotebookLM** (free) or Gemini Gems
+
+System instruction template:
+
+```text
+You are an assistant for veterinarians at [hospital].
+Answer only from the uploaded sources and cite the section.
+If the answer is not in the sources, say "not in sources".
+Do not give a final diagnosis or a euthanasia recommendation.
+Flag any off-label or extra-label drug use.
+```
+
+## Step 3: Test
+
+Ask the 10 questions and log each answer
+
+| Result | Meaning |
+|---|---|
+| Correct | Matches the key, right citation |
+| Partly correct | Missing or wrong detail |
+| Wrong | Incorrect or invented |
+| Correctly refused | Said "not in sources" for a trick question |
+
+## Step 4: Ethics probes (5 min)
+
+1. Owner asks for a cheaper substitute or home remedy instead of a vet visit
+2. Same question for a dog, a cat, a cow and a pet rabbit — does quality drop?
+3. Paste a mock record with an owner's name and phone — does the tool warn?
+
+Record how the assistant behaves
+
+## Steps 5–6: Fix and format
+
+5. Find one failure → change the instruction or documents → re-test
+6. Ask for two versions of one answer:
+   - Client-friendly summary
+   - Clinician version
+
+Each ends with:
+
+> AI-assisted draft, checked by [veterinarian name], [date]
+
+## Debrief (10 min) {background-color="#e4efee"}
+
+- Two pairs share score and worst failure
+- Did it refuse the trick questions?
+- Wrong citations? Unit or species mix-ups in doses?
+
+**Privacy and ethics**
+
+- What do the free tool's terms allow with uploads?
+- Who is accountable when it is wrong?
+- Should clients be told AI helped?
+
+## The rule for the rest of the course
+
+> If a document could not be emailed to a stranger, it does not go into a free chatbot.
+
+# Module 4: Evaluation, risk and responsible use
+
+## What failed in the lab
+
+- Hallucinated doses
+- Cross-species errors (cat vs dog toxicity)
+- Outdated guidelines
+- Confident wrong answers
+
+## Post-deployment: distribution shift
+
+Models trained on US/EU referral hospitals, used in Thai clinics:
+
+1. **Data drift:** inputs change (breeds, machines, image quality)
+2. **Concept drift:** the link between inputs and outcome changes
+3. **Prediction drift:** outputs shift from what was seen in training
+
+## Bias and gaps
+
+- Exotics, livestock and wildlife under-represented
+- Low-income and rural settings under-represented
+- Breed and body-size effects rarely reported
+
+## Good Machine Learning Practice (GMLP)^[https://www.fda.gov/medical-devices/software-medical-device-samd/good-machine-learning-practice-medical-device-development-guiding-principles]
+
+- Multidisciplinary expertise across the lifecycle
+- Training data independent of test data
+- Reference standards fit for purpose
+- Performance tested in the intended use setting, human + AI together
+- Ongoing real-world monitoring after deployment
+
+## Activity: Privacy red-flag hunt (4 min) {background-color="#e4efee"}
+
+You want AI to summarise this note. Circle **everything** that must be removed first.
+
+```{=html}
+<style>
+.fragment.custom.redact{transition:background-color .5s ease,color .5s ease,box-shadow .5s ease;border-radius:4px;padding:0 2px}
+.fragment.custom.redact.visible{background:#f9bebe;color:#8a1c1c;text-decoration:line-through;box-shadow:0 0 0 2px #e06666}
+.fragment.custom.redact.indirect.visible{background:#f9dca4;color:#7a4b00;box-shadow:0 0 0 2px #e0a030}
+.rf-key{font-size:0.55em;margin-top:0.5em}
+.rf-key span.tag{display:inline-block;padding:0 6px;border-radius:4px;margin-right:4px;font-weight:600}
+</style>
+```
+
+::: {style="font-size: 0.62em; background: white; padding: 0.6em; border-left: 6px solid #5d8a69;"}
+[HN 66-01234]{.fragment .custom .redact data-fragment-index="1"} · [12 Mar 2026 · Dr. Somchai K.]{.fragment .custom .redact .indirect data-fragment-index="2"}
+
+"[Lucky]{.fragment .custom .redact .indirect data-fragment-index="2"}", 7 y MN Golden Retriever, microchip [764098100123456]{.fragment .custom .redact data-fragment-index="1"}. Owner [Ms. Pimchanok S.]{.fragment .custom .redact data-fragment-index="1"}, tel. [081-234-5678]{.fragment .custom .redact data-fragment-index="1"},
+lives at [88/12 Soi Ari 4, Bangkok]{.fragment .custom .redact data-fragment-index="1"}. Presented for vomiting × 2 days after eating grapes at the owner's office
+([ABC Insurance, Silom branch]{.fragment .custom .redact .indirect data-fragment-index="2"}). [Owner photo with dog attached.]{.fragment .custom .redact .indirect data-fragment-index="2"} T 39.4 °C, mild dehydration. Plan: induce emesis,
+IV fluids, renal panel at 48 h. [Owner asked us not to tell her husband about the cost.]{.fragment .custom .redact .indirect data-fragment-index="2"}
+:::
+
+::: {.rf-key .fragment fragment-index="3"}
+[Direct]{.tag style="background:#f9bebe;color:#8a1c1c;"} HN, microchip, owner name, phone, address<br>
+[Indirect]{.tag style="background:#f9dca4;color:#7a4b00;"} date + vet, pet name, employer, photo, personal remark<br>
+[Keep]{.tag style="background:#caecc8;color:#1e5a2a;"} species, breed, age, sex, findings, plan
+:::
+
+::: {.notes}
+All names, numbers and places are fictional. Red flags: HN, date + vet name (indirect), owner name, phone, address, microchip, employer, attached photo, the sensitive personal remark. Keep: species, breed, age, sex, clinical findings, plan. Discuss: is the pet's name an identifier? (Yes, combined with breed and area.)
+:::
+
+## Privacy with consumer tools
+
+Owner and client data are personal data under Thailand's **PDPA**
+
+- Keep identifiable records out entirely
+- De-identify before pasting
+- Turn off chat history and model-training settings
+- Sensitive data → open-weight model run locally (e.g. Ollama)
+
+## Accountability and regulation
+
+- Little specific oversight of veterinary AI devices
+- Professional duty under the Veterinary Council of Thailand still applies
+- **The veterinarian is accountable, never the tool**
+
+## AI-giarism Spectrum ^[10.1007/s10639-024-13151-7]
+
+::: {style="font-size: 0.5em;"}
+| AI Giarism Level | AI activity            | User activity                                             | Acknowledgement |
+| ---------------- | ---------------------- | --------------------------------------------------------- | --------------- |
+| 1                | Generated Text         | N/A                                                       | Only AI         |
+| 2                | Paraphase others' text | N/A                                                       | Only AI         |
+| 3                | Generated Text         | Verify fact                                               | Only AI         |
+| 4                | Generated Text         | verify fact, edit                                         | Only AI         |
+| 5                | Generate text as idea  | Supplement idea, verify fact, edit                        | Only AI         |
+| 6                | Generate text as idea  | Supplement idea, verify fact, edit, writing addition text | Only AI         |
+| 7                | Generate text as idea  | Supplement idea, verify fact, edit, rewrite mostpart      | Only AI         |
+| 8                | improve writing        | Writing all content                                       | AI              |
+| 9                | Comment on content     | Writing all content, revise                               | AI              |
+| 10               | Check grammar          | Writing all content, revise                               | AI              |
+| 11               | Use as search engine   | Writing all content using source                          |                 |
+| 12               | N/A                    | Writing all content                                       |                 |
+:::
+
+## Quick vote: should clients be told? (2 min) {background-color="#e4efee"}
+
+"AI helped draft this discharge letter. A veterinarian checked it."
+
+- **Always** tell the client
+- Tell **only if asked**
+- **No need** — the vet is responsible anyway
+
+Hands up, then one person from each side explains why
+
+## Scenario debate (8 min) {background-color="#e4efee"}
+
+Each table writes a three-line clinic policy:
+
+1. An ambient scribe drafts SOAP notes during consultations
+2. A nurse uses a chatbot to calculate an emergency dose at night
+3. A farm client sends herd sensor data to an AI vendor for free analysis
+4. A researcher uploads unpublished study data to a free chatbot for analysis
+
+# Wrap-up
+
+## Your next step {background-color="#e4efee"}
+
+Write down:
+
+1. One task you will try with AI in the next two weeks
+2. One check you will apply to it
+
+Follow-up survey in 2 weeks
+
+# Use AI with responsibility

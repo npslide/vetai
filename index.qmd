@@ -1,0 +1,9 @@
+---
+title: "Paws & Prompts"
+format:
+  html:
+    include-in-header:
+      text: '<meta http-equiv="refresh" content="0; url=slides.html">'
+---
+
+Redirecting to the [slides](slides.html)…

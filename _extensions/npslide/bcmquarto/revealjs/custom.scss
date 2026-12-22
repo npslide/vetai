@@ -1,0 +1,136 @@
+/*-- scss:defaults --*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+// LINE Seed Sans TH (brand-kit typography.thai) has no public CDN - it must be
+// self-hosted/installed to render. See https://seed.line.me/index_th.html.
+// Noto Sans Thai above is loaded purely as a Thai-glyph fallback when it's absent.
+
+// BCM brand palette (brand-kit/brand.json - color_palette.primary)
+$dark-slate: #2e4c4a;      // primary - main brand color
+$russian-green: #5d8a69;   // secondary accent
+$green-sheen: #7db598;     // secondary accent
+$light-teal: #92c9c4;      // tertiary accent
+$snow-vendredi: #e4efee;   // lightest neutral
+
+
+// Body and links
+$body-color: $dark-slate; // body text
+$text-muted: lighten($body-color, 50%);
+$link-color: $russian-green;
+$link-color-hover: lighten($link-color, 10%);
+$presentation-line-height: 1.34;
+
+// Fonts
+$font-family-monospace: "Roboto Mono", monospace;
+$font-family-sans-serif: "Poppins", "LINE Seed Sans TH", "Noto Sans Thai", sans-serif;
+$presentation-font-size-root: 35px;
+$presentation-font-smaller: 0.7rem;
+$code-block-bg: $snow-vendredi;
+$code-bg: $snow-vendredi;
+$code-block-border-color: $dark-slate;
+$code-block-font-size: 0.7em;
+
+//
+
+$heading1Size: 2.11em;
+$heading2Size: 1.55em;
+$heading3Size: 1.25em;
+$heading4Size: 1.00em;
+
+// Vertical spacing between blocks of text
+$blockMargin: 30px;
+
+/*-- scss:rules --*/
+
+
+// Align title and subtitle to left
+#title-slide {
+  text-align: left;
+
+  .quarto-title-authors {
+    justify-content: left!important;
+
+    .quarto-title-author {
+      padding-left: 0;
+      padding-right: 0;
+      width: 100%;
+    }
+  }
+}
+
+// Edit title attributes
+#title-slide .title {
+  font-size: 2.11em!important;
+  color: $dark-slate;
+}
+
+// Edit subtitle attributes
+#title-slide .subtitle {
+  font-size: 1.25em!important;
+  color: $russian-green;
+  width: 80%;
+}
+// Remove slide numbers from title slide
+.reveal .slide-number > a[href*='title-slide'] {
+  display: none;
+}
+
+// Remove logo from title slide
+// .reveal .slide-logo > a[href*='title-slide'] {
+//   display: none;
+// }
+
+// Make callout font size standard
+.reveal .slides section .callout {
+  font-size: 0.9em!important;
+}
+
+// adjust headings
+.reveal .slide h3,
+.reveal .slide h4,
+.reveal .slide h5,
+.reveal .slide h6 {
+  margin-top: 1em;
+  font-size: 1.2em;
+  color: $green-sheen;
+}
+
+.reveal .slide li li {
+  font-size: 0.8em;
+  line-height: 1.2em;
+}
+
+// code output
+.reveal pre code {
+  color: $dark-slate;
+  padding: 32px;
+}
+
+// aside footnote setting
+.reveal .slide aside .aside-footnotes {
+  font-size: 1rem;
+}
+.reveal .slide aside, .reveal .slide div.aside {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  font-size: 0.7em;
+  color: #6f6f6f;
+}
+
+.reveal .slide sup {
+  font-size: 1rem;
+}
+
+.reveal .slide figcaption {
+  font-size: 0.8em;
+  font-style: italic;
+  text-align: center;
+}
+
+.reveal .slide table caption {
+  font-size: 0.8em;
+  font-style: italic;
+  text-align: center;
+}
